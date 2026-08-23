@@ -1,0 +1,75 @@
+# HA PREVIEW - not production ready (static roles, manual fail-over, snapshot replication only)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: afc-standby
+  labels:
+    afc.role: standby
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: afc
+      afc.role: standby
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: afc
+        afc.role: standby
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: afc
+          image: afc:0.0.1
+          args: ["--config", "cfg/afc_config.yaml"]
+          env:
+            - name: AFC_AFC__INSTANCE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - {name: AFC_CLUSTER__ENABLED, value: "true"}
+            - {name: AFC_CLUSTER__MODE, value: active-standby}
+            - {name: AFC_CLUSTER__ROLE, value: standby}
+            - {name: AFC_CLUSTER__SYNC__ENABLED, value: "true"}
+            - {name: AFC_CLUSTER__SYNC__INTERVAL_S, value: "30"}
+            - {name: AFC_CLUSTER__SYNC__VERIFY_TLS, value: "false"}
+            - {name: AFC_CLUSTER__PEERS, value: '[{"instance_id":"active","role":"active","url":"http://afc:8080"}]'}
+            - {name: AFC_REGISTER__PERSISTENCE__ENABLED, value: "false"}
+          ports:
+            - {name: web, containerPort: 8080}
+            - {name: wss, containerPort: 8081}
+          livenessProbe:
+            httpGet: {path: /api/v1/health/live, port: web}
+          readinessProbe:
+            httpGet: {path: /api/v1/health/ready, port: web}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: config, mountPath: /app/cfg/afc_config.yaml, subPath: afc_config.yaml, readOnly: true}
+            - {name: data, mountPath: /data}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: config
+          configMap: {name: afc-config}
+        - name: data
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: afc-standby
+spec:
+  selector:
+    app.kubernetes.io/name: afc
+    afc.role: standby
+  ports:
+    - {name: web, port: 8080, targetPort: web}
+    - {name: wss, port: 8081, targetPort: wss}

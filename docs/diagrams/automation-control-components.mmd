@@ -1,0 +1,53 @@
+flowchart TB
+    subgraph Browser["Operator browser · Vanilla JavaScript"]
+        Shell["Navigation · status · dialogs"]
+        WSClient["afc.ws.v1 client<br/>reconnect · subscriptions · correlation"]
+        ClientStore["Entity/document/history mirror"]
+        Views["Dashboard · Plant · Controls · Trends<br/>Alarms · Operations · System<br/>Metrics · Diagnostics · Settings"]
+        SVGBinder["SVG binder<br/>values · styles · alarms · actions · zoom"]
+        I18N["DE · EN · FR · ES · JA"]
+        Shell --> Views
+        WSClient --> ClientStore --> Views
+        ClientStore --> SVGBinder
+        I18N --> Shell
+    end
+    subgraph AFC["Automation Control service"]
+        Web["Control Web listener<br/>static · REST · health · metrics"]
+        WSS["Dedicated WS/WSS listener"]
+        Hub["WS hub<br/>session filters · coalescing · backpressure"]
+        Router["Command router<br/>validation · fencing · correlation"]
+        Register["State register<br/>entities · bounded history · documents · seq"]
+        Ingest["Event ingest<br/>envelope → entity changes"]
+        Persistence["Snapshot persistence<br/>save · restore · standby import"]
+        Plants["Plant registry"]
+        PF["Plant Factory adapter<br/>HMI v1/v2 · bundle · project · SVG"]
+        V9["Node V9 / Cross V8 adapter"]
+        Metrics["Prometheus / JSON metrics"]
+        Upstream["Upstream manager<br/>lifecycle · reconnect · status"]
+        ProxyAdapter["Proxy adapter<br/>session/bearer · WSS control/events"]
+        Simulator["Deterministic simulator"]
+        WSS --> Hub
+        Hub <--> Register
+        Hub --> Router
+        Ingest --> Register
+        Register <--> Persistence
+        PF --> Plants --> Register
+        V9 --> Register
+        Upstream --> Ingest
+        Router --> Upstream
+        Upstream --> ProxyAdapter
+        Upstream --> Simulator
+        Register --> Metrics
+        Hub --> Metrics
+        Upstream --> Metrics
+    end
+    subgraph ControlPlane["External automation platform"]
+        Proxy["Proxy Gateway<br/>auth · RBAC · HTTPS/WSS"]
+        Master["Master<br/>registry · relay · mirror · audit"]
+        Worker["Worker Runtime<br/>local authority · field I/O"]
+        Hardware["Sensors · actuators · controllers"]
+        Proxy --> Master --> Worker <--> Hardware
+    end
+    Browser <-->|"HTTP(S)"| Web
+    WSClient <-->|"WS(S) afc.ws.v1"| WSS
+    ProxyAdapter <-->|"automation.proxy.websocket.v1"| Proxy

@@ -1,0 +1,4 @@
+# Automation Frontend Control (AFC) V0.001 - runtime dependencies
+aiohttp>=3.9,<4
+websockets>=12,<18
+PyYAML>=6,<7

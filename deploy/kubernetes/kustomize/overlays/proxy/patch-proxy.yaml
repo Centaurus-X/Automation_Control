@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: afc
+spec:
+  template:
+    spec:
+      containers:
+        - name: afc
+          env:
+            - name: AFC_UPSTREAM__MODE
+              value: proxy
+            - name: AFC_UPSTREAM__PROXY__WSS_URL
+              value: wss://proxy-gateway.control-plane.svc:8443
+            - name: AFC_UPSTREAM__PROXY__HTTPS_URL
+              value: https://proxy-gateway.control-plane.svc:8444
+            - name: AFC_UPSTREAM__PROXY__ORIGIN
+              value: https://proxy-gateway.control-plane.svc:8444
+            - name: AFC_PROXY_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: afc-secrets, key: AFC_PROXY_PASSWORD}
+            - name: AFC_SERVER__ACCESS_TOKEN
+              valueFrom:
+                secretKeyRef: {name: afc-secrets, key: AFC_ACCESS_TOKEN, optional: true}
+          volumeMounts:
+            - {name: upstream-ca, mountPath: /app/cfg/certs/upstream, readOnly: true}
+      volumes:
+        - name: upstream-ca
+          secret:
+            secretName: afc-upstream-ca
+            items:
+              - {key: ca.crt, path: ca.crt}

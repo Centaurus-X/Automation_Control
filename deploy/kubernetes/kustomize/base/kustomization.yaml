@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+commonLabels:
+  app.kubernetes.io/name: afc
+  app.kubernetes.io/part-of: automation-frontend-control
+resources:
+  - deployment.yaml
+  - service.yaml
+  - pvc.yaml
+configMapGenerator:
+  - name: afc-config
+    files:
+      - afc_config.yaml
+generatorOptions:
+  disableNameSuffixHash: true

@@ -1,0 +1,12 @@
+Automation Frontend Control {{ .Chart.AppVersion }} deployed as release "{{ .Release.Name }}".
+
+  Port-forward for a first look:
+    kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "afc.fullname" . }} 8080:{{ .Values.service.webPort }} 8081:{{ .Values.service.wssPort }}
+    open http://localhost:8080
+
+  Upstream mode: {{ .Values.config.upstream.mode }}
+  TLS Control-Web: {{ .Values.tls.controlWeb.enabled }}   TLS WSS: {{ .Values.tls.wss.enabled }}
+  HA preview: {{ .Values.ha.enabled }} (NOT production ready - see docs/HA_CLUSTER_DE.md)
+{{- if .Values.ingress.enabled }}
+  Ingress: https://{{ .Values.ingress.host }}  (websocket public url: {{ .Values.ingress.websocketPublicUrl | default "derived from the request host" }})
+{{- end }}

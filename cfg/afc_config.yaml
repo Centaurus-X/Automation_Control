@@ -1,0 +1,118 @@
+# Automation Frontend Control (AFC) - central configuration
+# Every key can be overridden with environment variables, e.g.
+#   AFC_SERVER__WEB__PORT=8443  AFC_UPSTREAM__MODE=proxy  AFC_SERVER__ACCESS_TOKEN=secret
+
+afc:
+  instance_id: afc-01
+  site_id: site-main
+  data_dir: data
+  log_level: INFO
+  default_language: de          # de | en | fr | es | ja (files in src/web/i18n)
+  default_theme: dark           # light | dark | dark-contrast
+
+server:
+  web:                          # Control-Web listener: UI, REST, WebSocket fallback
+    host: 0.0.0.0
+    port: 8080
+    tls:
+      enabled: false            # true -> HTTPS with the control_web certificate store
+      certfile: cfg/certs/control_web/server.crt
+      keyfile: cfg/certs/control_web/server.key
+      cafile: cfg/certs/control_web/ca.crt
+      require_client_cert: false
+      minimum_tls_version: TLSv1_2
+  wss:                          # dedicated WebSocket listener with its own certificate store
+    enabled: true
+    host: 0.0.0.0
+    port: 8081
+    path: /ws/afc/v1
+    public_url: ""              # e.g. wss://afc.example.org/ws/afc/v1 behind an ingress / reverse proxy
+    tls:
+      enabled: false            # true -> WSS with the wss certificate store
+      certfile: cfg/certs/wss/server.crt
+      keyfile: cfg/certs/wss/server.key
+      cafile: cfg/certs/wss/ca.crt
+      require_client_cert: false
+      minimum_tls_version: TLSv1_2
+  access_token: ""              # optional shared secret (?token=... / cookie afc_token)
+  readonly_token: ""            # optional token granting read-only sessions
+  origin_allowlist: []          # empty = accept any Origin (set exact https origins in production)
+  max_clients: 256
+  max_message_bytes: 1048576
+  delta_flush_ms: 50            # register delta batching window
+  ping_interval_s: 20
+  client_queue_maxsize: 512
+
+upstream:
+  mode: simulator               # simulator | proxy
+  proxy:
+    wss_url: wss://127.0.0.1:8443
+    https_url: https://127.0.0.1:8444
+    origin: https://127.0.0.1:8444
+    site_id: site-main
+    auth:
+      mode: session             # session (cookie + CSRF) | bearer
+      username: admin
+      password_env: AFC_PROXY_PASSWORD
+      bearer_env: AFC_PROXY_BEARER
+    tls:
+      cafile: cfg/certs/upstream/ca.crt
+      verify: true
+      server_hostname: ""
+    filters:
+      - {resource_type: sensor, resource_pattern: "*"}
+      - {resource_type: operation, resource_pattern: "*"}
+      - {resource_type: node, resource_pattern: "*"}
+      - {resource_type: config, resource_pattern: "*"}
+      - {resource_type: command, resource_pattern: "*"}
+      - {resource_type: controller, resource_pattern: "*"}
+      - {resource_type: event, resource_pattern: "*"}
+    scopes: [node:fn-01, node:fn-02]
+    reconnect_min_s: 1
+    reconnect_max_s: 30
+    command_timeout_s: 30
+    session_refresh_s: 600
+    status_poll_s: 30
+  simulator:
+    tick_ms: 500
+    sensor_jitter: 0.35
+    operation_latency_ms: 350
+    heartbeat_s: 5
+    fault_injection: true
+    seed: 20260822
+
+register:
+  history_points: 7200          # samples per entity (e.g. 1 h at 2 Hz)
+  history_kinds: [sensor, actuator]
+  operation_retention: 500
+  persistence:
+    enabled: true
+    path: data/afc_state_snapshot.json
+    autosave_s: 60
+    restore_on_start: true
+    include_history: true
+    save_on_stop: true
+
+plants:
+  directory: cfg/plants
+  default: demo_reactor
+
+config_sources:                 # local shard fallback (structure before upstream connects)
+  shards:
+    - cfg/shards/device_state_data_v9_node_fn-01.json
+    - cfg/shards/device_state_data_v9_node_fn-02.json
+    - cfg/shards/device_state_data_v8_cross_fn-01.json
+
+cluster:                        # HA preparation - NOT production ready (see docs/HA_CLUSTER_DE.md)
+  enabled: false
+  mode: single                  # single | active-standby
+  role: active                  # active | standby
+  peers: []                     # - {instance_id: afc-02, url: https://afc-02:8080, role: active}
+  lease:
+    path: cluster_lease.json    # relative to afc.data_dir
+    ttl_s: 15
+  sync:
+    enabled: false
+    interval_s: 30
+    include_history: true
+    verify_tls: true

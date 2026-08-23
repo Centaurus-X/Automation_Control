@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+node_modules/
+dist/
+data/*.json
+data/*.log
+cfg/certs/**/*.key
+cfg/certs/**/*.crt
+cfg/certs/**/*.pem
+*.tmp
+.DS_Store

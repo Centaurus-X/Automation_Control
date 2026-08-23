@@ -1,0 +1,34 @@
+# AFC configuration for Kubernetes (kustomize base) - secrets arrive as environment variables
+afc:
+  instance_id: afc-01
+  site_id: site-main
+  data_dir: /data
+  log_level: INFO
+  default_language: de
+  default_theme: dark
+server:
+  web: {host: 0.0.0.0, port: 8080, tls: {enabled: false, certfile: cfg/certs/control_web/server.crt, keyfile: cfg/certs/control_web/server.key, cafile: cfg/certs/control_web/ca.crt}}
+  wss: {enabled: true, host: 0.0.0.0, port: 8081, path: /ws/afc/v1, public_url: "", tls: {enabled: false, certfile: cfg/certs/wss/server.crt, keyfile: cfg/certs/wss/server.key, cafile: cfg/certs/wss/ca.crt}}
+  origin_allowlist: []
+  max_clients: 256
+  delta_flush_ms: 50
+upstream:
+  mode: simulator
+  proxy:
+    wss_url: wss://proxy-gateway:8443
+    https_url: https://proxy-gateway:8444
+    origin: https://proxy-gateway:8444
+    site_id: site-main
+    auth: {mode: session, username: admin, password_env: AFC_PROXY_PASSWORD, bearer_env: AFC_PROXY_BEARER}
+    tls: {cafile: cfg/certs/upstream/ca.crt, verify: true}
+    scopes: [node:fn-01, node:fn-02]
+  simulator: {tick_ms: 500, fault_injection: true}
+register:
+  history_points: 7200
+  persistence: {enabled: true, path: /data/afc_state_snapshot.json, autosave_s: 60, restore_on_start: true}
+plants: {directory: cfg/plants, default: demo_reactor}
+config_sources:
+  shards:
+    - cfg/shards/device_state_data_v9_node_fn-01.json
+    - cfg/shards/device_state_data_v9_node_fn-02.json
+    - cfg/shards/device_state_data_v8_cross_fn-01.json

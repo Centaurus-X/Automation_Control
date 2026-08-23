@@ -1,0 +1,148 @@
+/* hmi.css - plant view, SVG overlay widgets, Plant Factory class vocabulary, event animations */
+.plant-stage {
+  position: relative; flex: 1; min-height: 320px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.plant-stage .stage-toolbar {
+  position: absolute; top: var(--space-2); right: var(--space-2); z-index: 5;
+  display: flex; gap: 4px; background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(6px); padding: 4px; border-radius: var(--radius-md); border: 1px solid var(--border);
+}
+.plant-stage .stage-legend {
+  position: absolute; left: var(--space-2); bottom: var(--space-2); z-index: 5;
+  display: flex; gap: 10px; font-size: var(--fs-xs); color: var(--text-muted);
+  background: color-mix(in srgb, var(--surface) 82%, transparent); padding: 4px 8px; border-radius: var(--radius-md);
+}
+.plant-stage .svg-host { position: absolute; inset: 0; display: grid; place-items: center; cursor: grab; }
+.plant-stage .svg-host:active { cursor: grabbing; }
+.plant-stage .svg-host > svg { width: 100%; height: 100%; display: block; }
+.plant-stage .overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.plant-stage[data-background="light"] .svg-host { background: #ffffff; }
+.plant-stage[data-background="dark"] .svg-host { background: #0f141c; }
+
+/* overlay widgets */
+.hmi-widget {
+  position: absolute; transform: translate(-50%, -50%);
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 8px; border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  border: 1px solid var(--border-strong); color: var(--text);
+  font-size: var(--fs-xs); font-weight: 600; white-space: nowrap;
+  box-shadow: var(--shadow-sm); backdrop-filter: blur(4px);
+  transition: border-color var(--transition), background var(--transition);
+  --hmi-tint: var(--accent);
+}
+.hmi-widget.size-sm { font-size: 0.68rem; padding: 2px 6px; }
+.hmi-widget.size-lg { font-size: var(--fs-sm); padding: 5px 10px; }
+.hmi-widget.shape-pill { border-radius: var(--radius-pill); }
+.hmi-widget.shape-square { border-radius: 3px; }
+.hmi-widget.variant-primary { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+.hmi-widget.variant-outline { background: transparent; }
+.hmi-widget.variant-ghost { background: transparent; border-color: transparent; box-shadow: none; }
+.hmi-widget.type-button, .hmi-widget.type-toggle { cursor: pointer; }
+.hmi-widget.type-button:hover, .hmi-widget.type-toggle:hover { border-color: var(--accent); }
+.hmi-widget.type-toggle .led { width: 9px; height: 9px; border-radius: 50%; background: var(--idle); }
+.hmi-widget.type-toggle.is-on .led { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+.hmi-widget.type-toggle.is-pending .led { background: var(--warn); animation: dot-pulse 900ms infinite; }
+.hmi-widget.type-indicator { padding-left: 6px; }
+.hmi-widget.type-indicator .led { width: 10px; height: 10px; border-radius: 50%; background: var(--idle); }
+.hmi-widget.type-slider { cursor: pointer; }
+.hmi-widget.type-slider .mini-bar { width: 54px; height: 6px; border-radius: 4px; background: var(--bg-sunken); overflow: hidden; border: 1px solid var(--border); }
+.hmi-widget.type-slider .mini-bar > span { display: block; height: 100%; background: var(--accent); }
+.hmi-widget .w-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.hmi-widget.stale { opacity: 0.6; }
+.hmi-widget.selected { box-shadow: 0 0 0 2px var(--accent); }
+.hmi-widget:focus-visible { box-shadow: var(--focus-ring); }
+
+/* Plant Factory state classes (widgets and SVG elements) */
+.ok-green { --hmi-tint: var(--ok); }
+.warn-yellow { --hmi-tint: var(--warn); }
+.alarm-red { --hmi-tint: var(--alarm); }
+.info-blue { --hmi-tint: var(--info); }
+.idle-grey { --hmi-tint: var(--idle); }
+.hmi-widget.ok-green, .hmi-widget.warn-yellow, .hmi-widget.alarm-red, .hmi-widget.info-blue, .hmi-widget.idle-grey {
+  border-color: var(--hmi-tint); box-shadow: 0 0 0 2px color-mix(in srgb, var(--hmi-tint) 30%, transparent);
+}
+.hmi-widget.type-indicator.ok-green .led { background: var(--ok); }
+.hmi-widget.type-indicator.warn-yellow .led { background: var(--warn); }
+.hmi-widget.type-indicator.alarm-red .led { background: var(--alarm); }
+.hmi-widget.type-indicator.info-blue .led { background: var(--info); }
+svg .ok-green { --hmi-tint: var(--ok); }
+svg .warn-yellow { --hmi-tint: var(--warn); }
+svg .alarm-red { --hmi-tint: var(--alarm); }
+svg .info-blue { --hmi-tint: var(--info); }
+svg .idle-grey { --hmi-tint: var(--idle); }
+svg .ok-green .pid-outline, svg .warn-yellow .pid-outline, svg .alarm-red .pid-outline, svg .info-blue .pid-outline, svg .idle-grey .pid-outline { stroke: var(--hmi-tint); }
+svg .ok-green [data-hmi-fill="1"], svg .warn-yellow [data-hmi-fill="1"], svg .alarm-red [data-hmi-fill="1"], svg .info-blue [data-hmi-fill="1"] { fill: var(--hmi-tint); fill-opacity: 0.35; }
+svg .ok-green .pid-state-fill, svg .warn-yellow .pid-state-fill, svg .alarm-red .pid-state-fill, svg .info-blue .pid-state-fill { stroke: var(--hmi-tint); fill: color-mix(in srgb, var(--hmi-tint) 30%, transparent); }
+.hmi-alarm-active { outline: 2px solid var(--alarm); outline-offset: 2px; }
+.hmi-widget.hmi-alarm-active { border-color: var(--alarm); }
+.hmi-alarm-sev-critical { --hmi-tint: var(--critical); }
+.hmi-alarm-sev-warn, .hmi-alarm-sev-warning { --hmi-tint: var(--warn); }
+.hmi-alarm-sev-info { --hmi-tint: var(--info); }
+svg .hmi-alarm-active .pid-outline { stroke: var(--alarm); stroke-width: 3; }
+.hmi-anim-blink { animation: hmi-blink 900ms steps(2, start) infinite; }
+.hmi-anim-pulse { animation: hmi-pulse 1.4s ease-in-out infinite; }
+.hmi-anim-flow .pid-flow, .hmi-anim-flow.pid-flow { stroke-dasharray: 6 6; animation: hmi-flow 1s linear infinite; }
+@keyframes hmi-blink { 50% { opacity: 0.35; } }
+@keyframes hmi-pulse { 0%, 100% { filter: drop-shadow(0 0 0 transparent); } 50% { filter: drop-shadow(0 0 6px var(--hmi-tint)); } }
+@keyframes hmi-flow { to { stroke-dashoffset: -12; } }
+
+/* plant-factory.svg-event-animation v1 effect classes */
+.pf-event-active { transition: fill 300ms ease, stroke 300ms ease, opacity 300ms ease; }
+.pf-event-fill, .pf-event-fill * { fill: var(--pf-event-color, #22c55e) !important; }
+.pf-event-stroke, .pf-event-stroke * { stroke: var(--pf-event-color, #22c55e) !important; }
+.pf-event-temperature, .pf-event-temperature * { stroke: var(--pf-event-color, #ef4444) !important; animation: pf-temperature var(--pf-event-duration, 1000ms) ease-in-out infinite alternate; }
+.pf-event-flow, .pf-event-flow * { stroke: var(--pf-event-color, #0891b2) !important; stroke-dasharray: 7 5; animation: pf-flow var(--pf-event-duration, 1000ms) linear infinite; }
+.pf-event-level { fill: var(--pf-event-color, #0ea5e9) !important; fill-opacity: calc(0.25 + 0.7 * var(--pf-event-level, 0.5)); }
+.pf-event-rotate { transform-box: fill-box; transform-origin: center; animation: pf-rotate var(--pf-event-duration, 1200ms) linear infinite; }
+.pf-event-pulse { transform-box: fill-box; transform-origin: center; animation: pf-pulse var(--pf-event-duration, 1000ms) ease-in-out infinite; }
+.pf-event-blink { animation: pf-blink var(--pf-event-duration, 1000ms) steps(2, start) infinite; }
+.pf-event-opacity { opacity: var(--pf-event-opacity, 0.55); }
+.pf-event-glow { filter: drop-shadow(0 0 calc(4px * var(--pf-event-intensity, 1.08)) var(--pf-event-color, #22c55e)); }
+@keyframes pf-temperature { from { stroke: var(--pf-event-secondary-color, #f59e0b); } to { stroke: var(--pf-event-color, #ef4444); } }
+@keyframes pf-flow { to { stroke-dashoffset: -24; } }
+@keyframes pf-rotate { to { transform: rotate(360deg); } }
+@keyframes pf-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(var(--pf-event-intensity, 1.08)); } }
+@keyframes pf-blink { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) {
+  .pf-event-rotate, .pf-event-pulse, .pf-event-blink, .pf-event-flow, .pf-event-temperature, .hmi-anim-blink, .hmi-anim-pulse { animation: none !important; }
+}
+
+/* element hover / selection in SVG */
+svg .svg-element { cursor: pointer; }
+svg .svg-element:hover .pid-outline { stroke-width: 3; }
+svg .svg-element.afc-selected .pid-outline { stroke: var(--accent); stroke-width: 3.2; }
+svg .svg-element[data-afc-quality="unavailable"] { opacity: 0.45; }
+svg .element-port-handle { display: none; }
+svg .element-hit-bounds { fill: transparent; stroke: none; }
+
+/* element inspector panel */
+.inspector .kv { margin-bottom: var(--space-3); }
+.inspector .controls { display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* dynamic control panel */
+.control-group { margin-bottom: var(--space-3); }
+.control-group summary { cursor: pointer; font-weight: 600; padding: 6px 0; list-style: none; display: flex; align-items: center; gap: 8px; }
+.control-group summary::-webkit-details-marker { display: none; }
+.control-group summary .chev { transition: transform var(--transition); }
+.control-group[open] summary .chev { transform: rotate(90deg); }
+.control-row {
+  display: grid; grid-template-columns: minmax(140px, 1.2fr) 2fr auto; gap: var(--space-2); align-items: center;
+  padding: 8px; border-bottom: 1px solid var(--border);
+}
+.control-row:last-child { border-bottom: 0; }
+.control-row .name { font-weight: 500; display: flex; flex-direction: column; min-width: 0; }
+.control-row .name .sub { font-size: var(--fs-xs); color: var(--text-faint); font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; }
+.control-row .status { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); text-align: right; white-space: nowrap; }
+.state-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-3); background: var(--surface-2); display: flex; flex-direction: column; gap: var(--space-2); }
+.state-card .state-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.state-card .params { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-2); }
+.state-card .param input { width: 100%; }
+.state-card.active { border-color: var(--ok); }
+.state-card.pending { border-color: var(--warn); }
+@media (max-width: 760px) { .control-row { grid-template-columns: 1fr; } }
+
+/* process-state mode selector keeps its full label visible */
+.mode-select { width: auto; min-width: 124px; }

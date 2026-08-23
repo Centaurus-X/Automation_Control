@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "afc.fullname" . }}-config
+  labels:
+    {{- include "afc.labels" . | nindent 4 }}
+data:
+  afc_config.yaml: |
+{{ toYaml .Values.config | indent 4 }}

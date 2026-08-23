@@ -1,0 +1,4645 @@
+{
+  "meta": [],
+  "sites": [],
+  "nodes": [],
+  "local_node": [],
+  "site_controller_map": [],
+  "controllers": [
+    {
+      "controller_id": 1,
+      "controller_uuid": "cded47f3-4dc5-5439-9aa6-73f0fff5e335",
+      "controller_key": "ctrl_wago_1",
+      "device_name": "wago_1",
+      "bus_type": "modbus",
+      "host": "192.168.0.51",
+      "port": 502,
+      "unit": "0x1",
+      "tags": [
+        "tag",
+        "line1"
+      ]
+    },
+    {
+      "controller_id": 2,
+      "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747",
+      "controller_key": "ctrl_wago_2",
+      "device_name": "wago_2",
+      "bus_type": "modbus",
+      "host": "192.168.0.33",
+      "port": 502,
+      "unit": "0x1",
+      "tags": [
+        "tag",
+        "io",
+        "wss-v0017-3d78b568"
+      ]
+    },
+    {
+      "controller_id": 3,
+      "controller_uuid": "d11032fa-33db-56de-a4ed-7e16cca3ded7",
+      "controller_key": "ctrl_wago_3",
+      "device_name": "wago_3",
+      "bus_type": "modbus",
+      "host": "192.168.0.53",
+      "port": 502,
+      "unit": "0x1",
+      "tags": [
+        "tag"
+      ]
+    },
+    {
+      "controller_id": 4,
+      "controller_uuid": "82fb9eb0-3fd9-5db5-a04e-7f06e405cfdf",
+      "controller_key": "ctrl_wago_4",
+      "device_name": "wago_4",
+      "bus_type": "modbus",
+      "host": "192.168.0.54",
+      "port": 502,
+      "unit": "0x1",
+      "tags": [
+        "tag",
+        "n/a"
+      ]
+    }
+  ],
+  "virtual_controllers": [],
+  "modbus_functions": [
+    {
+      "modbus_function_id": 1,
+      "module_type": "relay",
+      "modbus_function_type": "write_coil"
+    },
+    {
+      "modbus_function_id": 2,
+      "module_type": "DA",
+      "modbus_function_type": "write_coil"
+    },
+    {
+      "modbus_function_id": 3,
+      "module_type": "DI",
+      "modbus_function_type": "read_coil"
+    },
+    {
+      "modbus_function_id": 4,
+      "module_type": "AO",
+      "modbus_function_type": "write_register"
+    },
+    {
+      "modbus_function_id": 5,
+      "module_type": "AI",
+      "modbus_function_type": "read_holding_registers"
+    }
+  ],
+  "scaling_profiles": [
+    {
+      "profile_id": 1,
+      "name": "Temp_Standard_0_1000C",
+      "unit": "C",
+      "raw_min": 0,
+      "raw_max": 65535,
+      "eng_min": 0.0,
+      "eng_max": 1000.0
+    },
+    {
+      "profile_id": 2,
+      "name": "Voltage_0_10V",
+      "unit": "V",
+      "raw_min": 0,
+      "raw_max": 65535,
+      "eng_min": 0.0,
+      "eng_max": 10.0
+    },
+    {
+      "profile_id": 3,
+      "name": "Current_4_20mA",
+      "unit": "mA",
+      "raw_min": 0,
+      "raw_max": 65535,
+      "eng_min": 4.0,
+      "eng_max": 20.0
+    },
+    {
+      "profile_id": 4,
+      "name": "Level_Percent_0_100",
+      "unit": "%",
+      "raw_min": 0,
+      "raw_max": 10000,
+      "eng_min": 0.0,
+      "eng_max": 100.0
+    }
+  ],
+  "sensor_types": [
+    {
+      "sensor_types_id": 1,
+      "sensor_type": "temperature"
+    },
+    {
+      "sensor_types_id": 2,
+      "sensor_type": "pressure"
+    },
+    {
+      "sensor_types_id": 3,
+      "sensor_type": "flow"
+    },
+    {
+      "sensor_types_id": 4,
+      "sensor_type": "level"
+    },
+    {
+      "sensor_types_id": 5,
+      "sensor_type": "light"
+    },
+    {
+      "sensor_types_id": 6,
+      "sensor_type": "ph"
+    },
+    {
+      "sensor_types_id": 7,
+      "sensor_type": "humidity"
+    },
+    {
+      "sensor_types_id": 8,
+      "sensor_type": "gas"
+    },
+    {
+      "sensor_types_id": 9,
+      "sensor_type": "motion"
+    },
+    {
+      "sensor_types_id": 10,
+      "sensor_type": "sound"
+    },
+    {
+      "sensor_types_id": 11,
+      "sensor_type": "vibration"
+    },
+    {
+      "sensor_types_id": 12,
+      "sensor_type": "proximity"
+    },
+    {
+      "sensor_types_id": 13,
+      "sensor_type": "infrared"
+    },
+    {
+      "sensor_types_id": 14,
+      "sensor_type": "ultrasonic"
+    },
+    {
+      "sensor_types_id": 15,
+      "sensor_type": "magnetic"
+    },
+    {
+      "sensor_types_id": 16,
+      "sensor_type": "accelerometer"
+    },
+    {
+      "sensor_types_id": 17,
+      "sensor_type": "gyroscope"
+    },
+    {
+      "sensor_types_id": 18,
+      "sensor_type": "gps"
+    },
+    {
+      "sensor_types_id": 19,
+      "sensor_type": "barcode"
+    },
+    {
+      "sensor_types_id": 20,
+      "sensor_type": "rfid"
+    },
+    {
+      "sensor_types_id": 21,
+      "sensor_type": "color"
+    },
+    {
+      "sensor_types_id": 22,
+      "sensor_type": "ultraviolet"
+    },
+    {
+      "sensor_types_id": 23,
+      "sensor_type": "turbidity"
+    },
+    {
+      "sensor_types_id": 24,
+      "sensor_type": "ozone"
+    },
+    {
+      "sensor_types_id": 25,
+      "sensor_type": "carbon_dioxide"
+    },
+    {
+      "sensor_types_id": 26,
+      "sensor_type": "methane"
+    },
+    {
+      "sensor_types_id": 27,
+      "sensor_type": "nitrogen_dioxide"
+    },
+    {
+      "sensor_types_id": 28,
+      "sensor_type": "oxygen"
+    },
+    {
+      "sensor_types_id": 29,
+      "sensor_type": "water_quality"
+    },
+    {
+      "sensor_types_id": 30,
+      "sensor_type": "reflux"
+    }
+  ],
+  "actuator_types": [
+    {
+      "actuator_types_id": 1,
+      "actuator_type": "valve"
+    },
+    {
+      "actuator_types_id": 2,
+      "actuator_type": "boiling_plate"
+    },
+    {
+      "actuator_types_id": 3,
+      "actuator_type": "heating_coil"
+    },
+    {
+      "actuator_types_id": 4,
+      "actuator_type": "cooling_pump"
+    },
+    {
+      "actuator_types_id": 5,
+      "actuator_type": "peristaltic_pump"
+    },
+    {
+      "actuator_types_id": 6,
+      "actuator_type": "vacuum_pump"
+    },
+    {
+      "actuator_types_id": 7,
+      "actuator_type": "water_pump"
+    },
+    {
+      "actuator_types_id": 8,
+      "actuator_type": "solenoid_valve"
+    },
+    {
+      "actuator_types_id": 9,
+      "actuator_type": "reflux_valve"
+    },
+    {
+      "actuator_types_id": 10,
+      "actuator_type": "stirrer_motor"
+    },
+    {
+      "actuator_types_id": 11,
+      "actuator_type": "agitator"
+    },
+    {
+      "actuator_types_id": 12,
+      "actuator_type": "mixing_motor"
+    },
+    {
+      "actuator_types_id": 13,
+      "actuator_type": "filtration_pump"
+    },
+    {
+      "actuator_types_id": 14,
+      "actuator_type": "drying_heater"
+    },
+    {
+      "actuator_types_id": 15,
+      "actuator_type": "distillation_column"
+    },
+    {
+      "actuator_types_id": 16,
+      "actuator_type": "evaporation_unit"
+    },
+    {
+      "actuator_types_id": 17,
+      "actuator_type": "condensation_system"
+    }
+  ],
+  "sensors": [
+    {
+      "local_controller_id": 2,
+      "sensor_id": 1,
+      "profile_id": 1,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747",
+      "controller_key": "ctrl_wago_2",
+      "enabled": true,
+      "sensor_group": "S1",
+      "address": 1,
+      "bus_type": "modbus",
+      "function_type": "read_holding_registers",
+      "alias": "Reactor Temperature",
+      "sensor_type": "temperature"
+    },
+    {
+      "local_controller_id": 2,
+      "sensor_id": 2,
+      "profile_id": 3,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747",
+      "controller_key": "ctrl_wago_2",
+      "enabled": true,
+      "sensor_group": "S1",
+      "address": 2,
+      "bus_type": "modbus",
+      "function_type": "read_holding_registers",
+      "alias": "Reactor Pressure",
+      "sensor_type": "pressure"
+    },
+    {
+      "local_controller_id": 2,
+      "sensor_id": 4,
+      "profile_id": 1,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747",
+      "controller_key": "ctrl_wago_2",
+      "enabled": true,
+      "sensor_group": "S1",
+      "address": 7,
+      "bus_type": "modbus",
+      "function_type": "read_holding_registers",
+      "alias": "Product Temperature",
+      "sensor_type": "temperature"
+    },
+    {
+      "local_controller_id": 2,
+      "sensor_id": 5,
+      "profile_id": 1,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747",
+      "controller_key": "ctrl_wago_2",
+      "enabled": true,
+      "sensor_group": "S20",
+      "address": 13,
+      "bus_type": "modbus",
+      "function_type": "read_holding_registers",
+      "alias": "Condenser Temperature",
+      "sensor_type": "temperature"
+    },
+    {
+      "local_controller_id": 2,
+      "sensor_id": 6,
+      "profile_id": 3,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747",
+      "controller_key": "ctrl_wago_2",
+      "enabled": true,
+      "sensor_group": "S21",
+      "address": 8,
+      "bus_type": "modbus",
+      "function_type": "read_holding_registers",
+      "alias": "Product Flow",
+      "sensor_type": "flow"
+    },
+    {
+      "local_controller_id": 3,
+      "sensor_id": 2,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "d11032fa-33db-56de-a4ed-7e16cca3ded7",
+      "controller_key": "ctrl_wago_3",
+      "enabled": true,
+      "sensor_group": "S5",
+      "address": 5,
+      "bus_type": "modbus",
+      "function_type": "read_coil",
+      "alias": "Hatch Closed",
+      "sensor_type": "proximity"
+    },
+    {
+      "local_controller_id": 3,
+      "sensor_id": 3,
+      "profile_id": 1,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "d11032fa-33db-56de-a4ed-7e16cca3ded7",
+      "controller_key": "ctrl_wago_3",
+      "enabled": true,
+      "sensor_group": "S12",
+      "address": 12,
+      "bus_type": "modbus",
+      "function_type": "read_holding_registers",
+      "alias": "Jacket Temperature",
+      "sensor_type": "temperature"
+    },
+    {
+      "local_controller_id": 4,
+      "sensor_id": 1,
+      "profile_id": 4,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "82fb9eb0-3fd9-5db5-a04e-7f06e405cfdf",
+      "controller_key": "ctrl_wago_4",
+      "enabled": true,
+      "sensor_group": "S17",
+      "address": 17,
+      "bus_type": "modbus",
+      "function_type": "read_holding_registers",
+      "alias": "Feed Tank Level",
+      "sensor_type": "level"
+    }
+  ],
+  "actuators": [
+    {
+      "local_controller_id": 1,
+      "actuator_id": 1,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "cded47f3-4dc5-5439-9aa6-73f0fff5e335",
+      "controller_key": "ctrl_wago_1",
+      "enabled": true,
+      "actuator_group": "A",
+      "address": 512,
+      "bus_type": "modbus",
+      "function_type": "write_coil",
+      "alias": "Outlet Valve",
+      "actuator_type": "valve"
+    },
+    {
+      "local_controller_id": 1,
+      "actuator_id": 2,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "cded47f3-4dc5-5439-9aa6-73f0fff5e335",
+      "controller_key": "ctrl_wago_1",
+      "enabled": true,
+      "actuator_group": "A",
+      "address": 513,
+      "bus_type": "modbus",
+      "function_type": "write_coil",
+      "alias": "Feed Pump",
+      "actuator_type": "water_pump"
+    },
+    {
+      "local_controller_id": 2,
+      "actuator_id": 1,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747",
+      "controller_key": "ctrl_wago_2",
+      "enabled": true,
+      "actuator_group": "B",
+      "address": 514,
+      "bus_type": "modbus",
+      "function_type": "write_coil",
+      "alias": "Feed Valve",
+      "actuator_type": "solenoid_valve"
+    },
+    {
+      "local_controller_id": 2,
+      "actuator_id": 2,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747",
+      "controller_key": "ctrl_wago_2",
+      "enabled": true,
+      "actuator_group": "B",
+      "address": 515,
+      "bus_type": "modbus",
+      "function_type": "write_coil",
+      "alias": "Vent Valve",
+      "actuator_type": "valve"
+    },
+    {
+      "local_controller_id": 2,
+      "actuator_id": 3,
+      "profile_id": 2,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747",
+      "controller_key": "ctrl_wago_2",
+      "enabled": true,
+      "actuator_group": "C",
+      "address": 524,
+      "bus_type": "modbus",
+      "function_type": "write_register",
+      "alias": "Heater Output",
+      "actuator_type": "heating_coil"
+    },
+    {
+      "local_controller_id": 2,
+      "actuator_id": 4,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747",
+      "controller_key": "ctrl_wago_2",
+      "enabled": true,
+      "actuator_group": "F",
+      "address": 516,
+      "bus_type": "modbus",
+      "function_type": "write_coil",
+      "alias": "Cooling Pump",
+      "actuator_type": "cooling_pump"
+    },
+    {
+      "local_controller_id": 2,
+      "actuator_id": 5,
+      "profile_id": 2,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747",
+      "controller_key": "ctrl_wago_2",
+      "enabled": true,
+      "actuator_group": "F",
+      "address": 546,
+      "bus_type": "modbus",
+      "function_type": "write_register",
+      "alias": "Product Valve Position",
+      "actuator_type": "valve"
+    },
+    {
+      "local_controller_id": 3,
+      "actuator_id": 1,
+      "node_id": "fn-01",
+      "site_id": "site-main",
+      "controller_uuid": "d11032fa-33db-56de-a4ed-7e16cca3ded7",
+      "controller_key": "ctrl_wago_3",
+      "enabled": true,
+      "actuator_group": "C",
+      "address": 526,
+      "bus_type": "modbus",
+      "function_type": "write_register",
+      "alias": "Stirrer Speed",
+      "actuator_type": "stirrer_motor"
+    }
+  ],
+  "process_modes": [
+    {
+      "mode_id": 1,
+      "mode": "manual"
+    },
+    {
+      "mode_id": 2,
+      "mode": "automatic"
+    },
+    {
+      "mode_id": 3,
+      "mode": "AI"
+    }
+  ],
+  "process_values": [
+    {
+      "value_id": 1,
+      "state_value": "activated"
+    },
+    {
+      "value_id": 2,
+      "state_value": "deactivated"
+    },
+    {
+      "value_id": 3,
+      "state_value": "error"
+    },
+    {
+      "value_id": 4,
+      "state_value": "maintenance"
+    }
+  ],
+  "parameter_generic_templates": [
+    {
+      "schema_id": 1,
+      "state_type": "heating",
+      "description": "Heizen (generic)"
+    },
+    {
+      "schema_id": 2,
+      "state_type": "pressure",
+      "description": "Druckregelung"
+    },
+    {
+      "schema_id": 3,
+      "state_type": "cooling",
+      "description": "Kühlen (Solltemperatur oder Leistung)"
+    },
+    {
+      "schema_id": 4,
+      "state_type": "flow",
+      "description": "Durchflussregelung"
+    },
+    {
+      "schema_id": 5,
+      "state_type": "valve",
+      "description": "Ventil (Durchfluss/Öffnung)"
+    },
+    {
+      "schema_id": 6,
+      "state_type": "stirring",
+      "description": "Rühren (Drehzahl)"
+    },
+    {
+      "schema_id": 7,
+      "state_type": "inflow",
+      "description": "Einlauf/Feed (Temperatur und/oder Durchfluss)"
+    },
+    {
+      "schema_id": 8,
+      "state_type": "pump",
+      "description": "Pumpenregelung (Druck)"
+    },
+    {
+      "schema_id": 9,
+      "state_type": "reaction",
+      "description": "Reaktion (optional: Temp, Rühren, Dauer, Timer)"
+    },
+    {
+      "schema_id": 10,
+      "state_type": "receiving",
+      "description": "Empfang/Annahme (keine Parameter)"
+    }
+  ],
+  "schema_mappings": [
+    {
+      "mapping_id": 100,
+      "schema_id": 1
+    },
+    {
+      "mapping_id": 200,
+      "schema_id": 2
+    },
+    {
+      "mapping_id": 210,
+      "schema_id": 8
+    },
+    {
+      "mapping_id": 220,
+      "schema_id": 3
+    },
+    {
+      "mapping_id": 230,
+      "schema_id": 4
+    },
+    {
+      "mapping_id": 240,
+      "schema_id": 5
+    },
+    {
+      "mapping_id": 250,
+      "schema_id": 6
+    },
+    {
+      "mapping_id": 260,
+      "schema_id": 7
+    },
+    {
+      "mapping_id": 270,
+      "schema_id": 9
+    },
+    {
+      "mapping_id": 280,
+      "schema_id": 10
+    }
+  ],
+  "pid_configs": [
+    {
+      "pid_config_id": 1,
+      "pid_parameters": {
+        "kp": 0.01,
+        "ki": 0.001,
+        "kd": 0.0
+      }
+    },
+    {
+      "pid_config_id": 2,
+      "pid_parameters": {
+        "kp": 0.6,
+        "ki": 0.3,
+        "kd": 0.15
+      }
+    },
+    {
+      "pid_config_id": 3,
+      "pid_parameters": {
+        "kp": 1.2,
+        "ki": 0.2,
+        "kd": 0.045
+      }
+    }
+  ],
+  "control_method_templates": [
+    {
+      "template_id": 1,
+      "template_name": "ramp",
+      "type": "ramp",
+      "parameters": [
+        "v0",
+        "v1",
+        "t_ramp"
+      ],
+      "template_description": "Lineare Rampe v0→v1 über t_ramp"
+    },
+    {
+      "template_id": 2,
+      "template_name": "square",
+      "type": "square",
+      "parameters": [
+        "low",
+        "high",
+        "period_s",
+        "duty",
+        "duration_s"
+      ],
+      "template_description": "Rechteck: low/high, Periode, Tastgrad, optionale Dauer"
+    },
+    {
+      "template_id": 3,
+      "template_name": "sine",
+      "type": "sine",
+      "parameters": [
+        "amp",
+        "offset",
+        "period_s",
+        "phase_deg",
+        "duration_s"
+      ],
+      "template_description": "Sinus: Amplitude, Offset, Periode, Phase, optionale Dauer"
+    },
+    {
+      "template_id": 4,
+      "template_name": "poly2",
+      "type": "expr",
+      "expr_id": "poly2",
+      "parameters": [
+        "A",
+        "B",
+        "t0",
+        "duration_s"
+      ],
+      "template_description": "Quadratisch: A*(t - t0)^2 + B über eine Dauer"
+    },
+    {
+      "template_id": 5,
+      "template_name": "impulse",
+      "type": "impulse",
+      "parameters": [
+        "amp",
+        "duration_s"
+      ],
+      "template_description": "Dirac-ähnlicher Impuls als kurze Rechtecknadel"
+    },
+    {
+      "template_id": 6,
+      "template_name": "inv_sin",
+      "type": "expr",
+      "expr_id": "inv_sin",
+      "parameters": [
+        "A",
+        "period_s",
+        "t0",
+        "duration_s",
+        "eps",
+        "offset"
+      ],
+      "template_description": "(A/(t - t0 + eps)) * sin(2π/period_s * (t - t0)) + offset"
+    },
+    {
+      "template_id": 7,
+      "template_name": "log_n",
+      "type": "expr",
+      "expr_id": "log_n",
+      "parameters": [
+        "A",
+        "k",
+        "B",
+        "t0",
+        "duration_s"
+      ],
+      "template_description": "A * log(k*(t - t0) + 1) + B über eine Dauer"
+    },
+    {
+      "template_id": 8,
+      "template_name": "exp",
+      "type": "expr",
+      "expr_id": "exp",
+      "parameters": [
+        "A",
+        "k",
+        "sign",
+        "B",
+        "t0",
+        "duration_s"
+      ],
+      "template_description": "A * exp(sign*k*(t - t0)) + B über eine Dauer (sign ∈ {+1,-1})"
+    }
+  ],
+  "control_methods": [
+    {
+      "method_id": 1,
+      "template_id": 1,
+      "args": {
+        "t_ramp": 600,
+        "v0": 20.0,
+        "v1": 80.0
+      }
+    },
+    {
+      "method_id": 2,
+      "template_id": 2,
+      "args": {
+        "duration_s": 1800,
+        "duty": 0.5,
+        "high": 120.0,
+        "low": 80.0,
+        "period_s": 600
+      }
+    },
+    {
+      "method_id": 3,
+      "template_id": 3,
+      "args": {
+        "amp": 10.0,
+        "duration_s": 900,
+        "offset": 100.0,
+        "period_s": 300,
+        "phase_deg": 0
+      }
+    },
+    {
+      "method_id": 4,
+      "template_id": 5,
+      "args": {
+        "amp": 50.0,
+        "duration_s": 0.25
+      }
+    },
+    {
+      "method_id": 5,
+      "template_id": 4,
+      "args": {
+        "A": 0.01,
+        "B": 0.0,
+        "duration_s": 600,
+        "t0": 0.0
+      }
+    },
+    {
+      "method_id": 6,
+      "template_id": 6,
+      "args": {
+        "A": 50.0,
+        "duration_s": 600,
+        "eps": 0.01,
+        "offset": 0.0,
+        "period_s": 120.0,
+        "t0": 0.0
+      }
+    },
+    {
+      "method_id": 7,
+      "template_id": 7,
+      "args": {
+        "A": 10.0,
+        "B": 0.0,
+        "duration_s": 600,
+        "k": 0.05,
+        "t0": 0.0
+      }
+    },
+    {
+      "method_id": 8,
+      "template_id": 8,
+      "args": {
+        "A": 1.0,
+        "B": 0.0,
+        "duration_s": 900,
+        "k": 0.02,
+        "sign": 1,
+        "t0": 0.0
+      }
+    },
+    {
+      "method_id": 9,
+      "template_id": 8,
+      "args": {
+        "A": 80.0,
+        "B": 0.0,
+        "duration_s": 900,
+        "k": 0.03,
+        "sign": 1,
+        "t0": 0.0
+      }
+    }
+  ],
+  "processes": [
+    {
+      "p_id": 1,
+      "owner_node_id": "fn-01",
+      "process_name": "ketonic_decarboxylation",
+      "process_location": "Main Reactor"
+    }
+  ],
+  "process_states": [
+    {
+      "state_id": 1,
+      "p_id": 1,
+      "value_id": 1,
+      "mode_id": 2,
+      "mapping_id": 100,
+      "io_refs": {
+        "sensors": [
+          {
+            "sensor_id": 1,
+            "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747"
+          }
+        ],
+        "actuators": [
+          {
+            "actuator_id": 3,
+            "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747"
+          }
+        ]
+      },
+      "control_strategy": {
+        "pid_config_id": 1,
+        "type": "PID",
+        "sample_time": 0.1,
+        "dt_max_s": 0.5,
+        "out_min": 0.0,
+        "out_max": 10.0,
+        "error_scale": 1.0,
+        "anti_windup": true
+      },
+      "setpoint_source": null,
+      "parameters": {
+        "target_temp_c": 554.0
+      }
+    },
+    {
+      "state_id": 5,
+      "p_id": 1,
+      "value_id": 2,
+      "mode_id": 1,
+      "mapping_id": 280,
+      "io_refs": {
+        "sensors": [
+          {
+            "sensor_id": 2,
+            "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747"
+          }
+        ],
+        "actuators": []
+      },
+      "control_strategy": null,
+      "setpoint_source": null,
+      "parameters": {}
+    },
+    {
+      "state_id": 9,
+      "p_id": 1,
+      "value_id": 2,
+      "mode_id": 1,
+      "mapping_id": 220,
+      "io_refs": {
+        "sensors": [],
+        "actuators": [
+          {
+            "actuator_id": 1,
+            "controller_uuid": "cded47f3-4dc5-5439-9aa6-73f0fff5e335"
+          }
+        ]
+      },
+      "control_strategy": null,
+      "setpoint_source": null,
+      "parameters": {
+        "power": 1
+      }
+    },
+    {
+      "state_id": 10,
+      "p_id": 1,
+      "value_id": 1,
+      "mode_id": 2,
+      "mapping_id": 240,
+      "io_refs": {
+        "sensors": [],
+        "actuators": [
+          {
+            "actuator_id": 2,
+            "controller_uuid": "cded47f3-4dc5-5439-9aa6-73f0fff5e335"
+          }
+        ]
+      },
+      "control_strategy": null,
+      "setpoint_source": null,
+      "parameters": {
+        "flow_rate": 4.0
+      }
+    },
+    {
+      "state_id": 11,
+      "p_id": 1,
+      "value_id": 1,
+      "mode_id": 1,
+      "mapping_id": 200,
+      "io_refs": {
+        "sensors": [
+          {
+            "sensor_id": 2,
+            "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747"
+          }
+        ],
+        "actuators": [
+          {
+            "actuator_id": 2,
+            "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747"
+          }
+        ]
+      },
+      "control_strategy": null,
+      "setpoint_source": null,
+      "parameters": {
+        "hysteresis_bar": 0.15,
+        "target_pressure_bar": 12.0
+      }
+    },
+    {
+      "state_id": 13,
+      "p_id": 1,
+      "value_id": 2,
+      "mode_id": 1,
+      "mapping_id": 260,
+      "io_refs": {
+        "sensors": [
+          {
+            "sensor_id": 1,
+            "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747"
+          }
+        ],
+        "actuators": [
+          {
+            "actuator_id": 1,
+            "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747"
+          }
+        ]
+      },
+      "control_strategy": null,
+      "setpoint_source": null,
+      "parameters": {
+        "target_temp_c": 570.0
+      }
+    },
+    {
+      "state_id": 20,
+      "p_id": 1,
+      "value_id": 1,
+      "mode_id": 1,
+      "mapping_id": 200,
+      "io_refs": {
+        "sensors": [
+          {
+            "sensor_id": 6,
+            "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747"
+          }
+        ],
+        "actuators": [
+          {
+            "actuator_id": 4,
+            "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747"
+          }
+        ]
+      },
+      "control_strategy": null,
+      "setpoint_source": null,
+      "parameters": {
+        "hysteresis_bar": 0.03,
+        "target_pressure_bar": 12.0
+      }
+    },
+    {
+      "state_id": 21,
+      "p_id": 1,
+      "value_id": 1,
+      "mode_id": 1,
+      "mapping_id": 100,
+      "io_refs": {
+        "sensors": [
+          {
+            "sensor_id": 5,
+            "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747"
+          }
+        ],
+        "actuators": [
+          {
+            "actuator_id": 5,
+            "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747"
+          }
+        ]
+      },
+      "control_strategy": {
+        "pid_config_id": 2,
+        "type": "PID",
+        "sample_time": 0.1,
+        "dt_max_s": 0.5,
+        "out_min": 0.0,
+        "out_max": 10.0,
+        "error_scale": 1.0,
+        "anti_windup": true
+      },
+      "setpoint_source": null,
+      "parameters": {
+        "target_temp_c": 200.0
+      }
+    }
+  ],
+  "filters": [
+    {
+      "filter_id": 1,
+      "sensor_refs": [
+        {
+          "sensor_id": 1,
+          "controller_uuid": "62671112-766c-59ed-b0ff-30a49d48f747"
+        }
+      ],
+      "chain": [
+        {
+          "type": "median",
+          "window": 5
+        },
+        {
+          "type": "moving_average",
+          "window": 5
+        },
+        {
+          "type": "lowpass",
+          "alpha": 0.2
+        },
+        {
+          "type": "scaler_sensor_profile"
+        }
+      ]
+    }
+  ],
+  "timers": [
+    {
+      "timer_id": 100,
+      "duration_s": 4000,
+      "description": "Heizdauer Timer"
+    },
+    {
+      "timer_id": 101,
+      "interval_s": 4.29,
+      "description": "14x pro Minute"
+    },
+    {
+      "timer_id": 102,
+      "duration_s": 600,
+      "description": "Abkühlphase Timer"
+    },
+    {
+      "timer_id": 103,
+      "at": "13:00",
+      "description": "Tägliche Automatisierung 13 Uhr"
+    },
+    {
+      "timer_id": 104,
+      "cron": "0 */2 * * *",
+      "description": "Alle 2 Stunden"
+    }
+  ],
+  "rule_engine": [
+    {
+      "engine_id": 1,
+      "required_mode_id": 2,
+      "enabled": true,
+      "writable_fields": [
+        "value_id",
+        "parameters"
+      ],
+      "sp_tolerance": 0.5,
+      "defaults": {
+        "eval": "on_event",
+        "exec": "parallel",
+        "priority": 100
+      },
+      "runtime": {
+        "threading": "per_controller",
+        "tick_ms": 100,
+        "snapshot_isolation": true,
+        "identity_model": "controller_uuid_plus_local_io_id",
+        "routing_model": "site_id_node_id_local_controller_id",
+        "remote_signal_refs": "allowed_by_controller_uuid",
+        "max_signal_age_s": 2.0,
+        "cross_scope_exec": "coordinator",
+        "cross_worker_exec": "site_coordinator_optional",
+        "coordinator_min_priority": 1000
+      },
+      "safety": {
+        "max_output_delta_per_step": 2.0,
+        "on_missing_sensor": {
+          "value_id": 2
+        },
+        "on_invalid_pid": {
+          "value_id": 2
+        }
+      },
+      "debug": {
+        "control": true,
+        "pid": true,
+        "pid_state_ids": [
+          1,
+          2
+        ],
+        "pid_interval_s": 1.0,
+        "pid_saturation_interval_s": 10.0,
+        "log": [
+          "transitions",
+          "saturation",
+          "clamps"
+        ]
+      }
+    }
+  ],
+  "rules": [],
+  "schema_version": 9,
+  "hmi_bindings": [
+    {
+      "binding_id": "b_tank_feed",
+      "view_id": "main",
+      "element_id": "tank_feed",
+      "role": "sensor",
+      "source": {
+        "type": "sensor",
+        "sensor_id": 1
+      },
+      "widget": {
+        "type": "text",
+        "label": "Feed Tank Level"
+      }
+    },
+    {
+      "binding_id": "b_pump_feed",
+      "view_id": "main",
+      "element_id": "pump_feed",
+      "role": "actuator",
+      "source": {
+        "type": "actuator",
+        "actuator_id": 2
+      },
+      "widget": {
+        "type": "toggle",
+        "label": "Feed Pump"
+      }
+    },
+    {
+      "binding_id": "b_valve_feed",
+      "view_id": "main",
+      "element_id": "valve_feed",
+      "role": "actuator",
+      "source": {
+        "type": "actuator",
+        "actuator_id": 1
+      },
+      "widget": {
+        "type": "toggle",
+        "label": "Feed Valve"
+      }
+    },
+    {
+      "binding_id": "b_reactor",
+      "view_id": "main",
+      "element_id": "reactor",
+      "role": "sensor",
+      "source": {
+        "type": "sensor",
+        "sensor_id": 1
+      },
+      "widget": {
+        "type": "text",
+        "label": "Reactor Temperature"
+      }
+    },
+    {
+      "binding_id": "b_heater",
+      "view_id": "main",
+      "element_id": "heater",
+      "role": "actuator",
+      "source": {
+        "type": "actuator",
+        "actuator_id": 3
+      },
+      "widget": {
+        "type": "slider",
+        "label": "Heater Output"
+      }
+    },
+    {
+      "binding_id": "b_stirrer",
+      "view_id": "main",
+      "element_id": "stirrer",
+      "role": "actuator",
+      "source": {
+        "type": "actuator",
+        "actuator_id": 1
+      },
+      "widget": {
+        "type": "slider",
+        "label": "Stirrer Speed"
+      }
+    },
+    {
+      "binding_id": "b_pressure_reactor",
+      "view_id": "main",
+      "element_id": "pressure_reactor",
+      "role": "sensor",
+      "source": {
+        "type": "sensor",
+        "sensor_id": 2
+      },
+      "widget": {
+        "type": "text",
+        "label": "Reactor Pressure"
+      }
+    },
+    {
+      "binding_id": "b_valve_vent",
+      "view_id": "main",
+      "element_id": "valve_vent",
+      "role": "actuator",
+      "source": {
+        "type": "actuator",
+        "actuator_id": 2
+      },
+      "widget": {
+        "type": "toggle",
+        "label": "Vent Valve"
+      }
+    },
+    {
+      "binding_id": "b_condenser",
+      "view_id": "main",
+      "element_id": "condenser",
+      "role": "sensor",
+      "source": {
+        "type": "sensor",
+        "sensor_id": 5
+      },
+      "widget": {
+        "type": "text",
+        "label": "Condenser Temperature"
+      }
+    },
+    {
+      "binding_id": "b_cooling_pump",
+      "view_id": "main",
+      "element_id": "cooling_pump",
+      "role": "actuator",
+      "source": {
+        "type": "actuator",
+        "actuator_id": 4
+      },
+      "widget": {
+        "type": "toggle",
+        "label": "Cooling Pump"
+      }
+    },
+    {
+      "binding_id": "b_flow_product",
+      "view_id": "main",
+      "element_id": "flow_product",
+      "role": "sensor",
+      "source": {
+        "type": "sensor",
+        "sensor_id": 6
+      },
+      "widget": {
+        "type": "text",
+        "label": "Product Flow"
+      }
+    },
+    {
+      "binding_id": "b_valve_product",
+      "view_id": "main",
+      "element_id": "valve_product",
+      "role": "actuator",
+      "source": {
+        "type": "actuator",
+        "actuator_id": 5
+      },
+      "widget": {
+        "type": "slider",
+        "label": "Product Valve Position"
+      }
+    },
+    {
+      "binding_id": "b_tank_product",
+      "view_id": "main",
+      "element_id": "tank_product",
+      "role": "sensor",
+      "source": {
+        "type": "sensor",
+        "sensor_id": 4
+      },
+      "widget": {
+        "type": "text",
+        "label": "Product Temperature"
+      }
+    },
+    {
+      "binding_id": "b_valve_out",
+      "view_id": "main",
+      "element_id": "valve_out",
+      "role": "actuator",
+      "source": {
+        "type": "actuator",
+        "actuator_id": 1
+      },
+      "widget": {
+        "type": "toggle",
+        "label": "Outlet Valve"
+      }
+    },
+    {
+      "binding_id": "b_sensor_jacket",
+      "view_id": "main",
+      "element_id": "sensor_jacket",
+      "role": "sensor",
+      "source": {
+        "type": "sensor",
+        "sensor_id": 3
+      },
+      "widget": {
+        "type": "text",
+        "label": "Jacket Temperature"
+      }
+    },
+    {
+      "binding_id": "b_switch_door",
+      "view_id": "main",
+      "element_id": "switch_door",
+      "role": "sensor",
+      "source": {
+        "type": "sensor",
+        "sensor_id": 2
+      },
+      "widget": {
+        "type": "indicator",
+        "label": "Hatch Closed"
+      }
+    }
+  ],
+  "hmi_ui": {
+    "version": 2,
+    "active_view_id": "main",
+    "views": [
+      {
+        "view_id": "main",
+        "name": "Reactor Overview",
+        "svg_ref": "main",
+        "tags": [
+          "default",
+          "v64"
+        ],
+        "config": {
+          "background": {
+            "mode": "auto",
+            "color": ""
+          }
+        }
+      }
+    ],
+    "widgets": [
+      {
+        "widget_id": "w_tank_feed",
+        "type": "text",
+        "name": "Feed Tank Level",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_pump_feed",
+        "type": "toggle",
+        "name": "Feed Pump",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "primary",
+          "size": "sm",
+          "shape": "pill",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "label_on": "ON",
+          "label_off": "OFF",
+          "sync_mode": "follow_source"
+        }
+      },
+      {
+        "widget_id": "w_valve_feed",
+        "type": "toggle",
+        "name": "Feed Valve",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "primary",
+          "size": "sm",
+          "shape": "pill",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "label_on": "ON",
+          "label_off": "OFF",
+          "sync_mode": "follow_source"
+        }
+      },
+      {
+        "widget_id": "w_reactor",
+        "type": "text",
+        "name": "Reactor Temperature",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_heater",
+        "type": "slider",
+        "name": "Heater Output",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "label": "Heater Output",
+          "unit": "V"
+        }
+      },
+      {
+        "widget_id": "w_stirrer",
+        "type": "slider",
+        "name": "Stirrer Speed",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "min": 0,
+          "max": 65535,
+          "step": 1,
+          "label": "Stirrer Speed",
+          "unit": ""
+        }
+      },
+      {
+        "widget_id": "w_pressure_reactor",
+        "type": "text",
+        "name": "Reactor Pressure",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_valve_vent",
+        "type": "toggle",
+        "name": "Vent Valve",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "primary",
+          "size": "sm",
+          "shape": "pill",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "label_on": "ON",
+          "label_off": "OFF",
+          "sync_mode": "follow_source"
+        }
+      },
+      {
+        "widget_id": "w_condenser",
+        "type": "text",
+        "name": "Condenser Temperature",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_cooling_pump",
+        "type": "toggle",
+        "name": "Cooling Pump",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "primary",
+          "size": "sm",
+          "shape": "pill",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "label_on": "ON",
+          "label_off": "OFF",
+          "sync_mode": "follow_source"
+        }
+      },
+      {
+        "widget_id": "w_flow_product",
+        "type": "text",
+        "name": "Product Flow",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_valve_product",
+        "type": "slider",
+        "name": "Product Valve Position",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "label": "Product Valve Position",
+          "unit": "V"
+        }
+      },
+      {
+        "widget_id": "w_tank_product",
+        "type": "text",
+        "name": "Product Temperature",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_valve_out",
+        "type": "toggle",
+        "name": "Outlet Valve",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "primary",
+          "size": "sm",
+          "shape": "pill",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "label_on": "ON",
+          "label_off": "OFF",
+          "sync_mode": "follow_source"
+        }
+      },
+      {
+        "widget_id": "w_sensor_jacket",
+        "type": "text",
+        "name": "Jacket Temperature",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_switch_door",
+        "type": "indicator",
+        "name": "Hatch Closed",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "class",
+          "default_state": "ok",
+          "states": [
+            {
+              "name": "ok",
+              "class": "ok-green"
+            },
+            {
+              "name": "warn",
+              "class": "warn-yellow"
+            },
+            {
+              "name": "alarm",
+              "class": "alarm-red"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_id": "b_tank_feed",
+        "view_id": "main",
+        "widget_id": "w_tank_feed",
+        "element_id": "tank_feed",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 1,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "%",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_pump_feed",
+        "view_id": "main",
+        "widget_id": "w_pump_feed",
+        "element_id": "pump_feed",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 2,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "toggle",
+          "target": {
+            "actuator_id": 2
+          },
+          "value": 1
+        },
+        "format": {
+          "unit": "",
+          "decimals": 0
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_valve_feed",
+        "view_id": "main",
+        "widget_id": "w_valve_feed",
+        "element_id": "valve_feed",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 1,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "toggle",
+          "target": {
+            "actuator_id": 1
+          },
+          "value": 1
+        },
+        "format": {
+          "unit": "",
+          "decimals": 0
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_reactor",
+        "view_id": "main",
+        "widget_id": "w_reactor",
+        "element_id": "reactor",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 1,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "°C",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_heater",
+        "view_id": "main",
+        "widget_id": "w_heater",
+        "element_id": "heater",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 3,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "set_value",
+          "target": {
+            "actuator_id": 3
+          },
+          "value": 0
+        },
+        "format": {
+          "unit": "V",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "bottom",
+          "dx": 20,
+          "dy": 48
+        }
+      },
+      {
+        "binding_id": "b_stirrer",
+        "view_id": "main",
+        "widget_id": "w_stirrer",
+        "element_id": "stirrer",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 1,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "set_value",
+          "target": {
+            "actuator_id": 1
+          },
+          "value": 0
+        },
+        "format": {
+          "unit": "",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -40
+        }
+      },
+      {
+        "binding_id": "b_pressure_reactor",
+        "view_id": "main",
+        "widget_id": "w_pressure_reactor",
+        "element_id": "pressure_reactor",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 2,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "mA",
+          "decimals": 2
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_valve_vent",
+        "view_id": "main",
+        "widget_id": "w_valve_vent",
+        "element_id": "valve_vent",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 2,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "toggle",
+          "target": {
+            "actuator_id": 2
+          },
+          "value": 1
+        },
+        "format": {
+          "unit": "",
+          "decimals": 0
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "bottom",
+          "dx": 0,
+          "dy": 36
+        }
+      },
+      {
+        "binding_id": "b_condenser",
+        "view_id": "main",
+        "widget_id": "w_condenser",
+        "element_id": "condenser",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 5,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "°C",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_cooling_pump",
+        "view_id": "main",
+        "widget_id": "w_cooling_pump",
+        "element_id": "cooling_pump",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 4,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "toggle",
+          "target": {
+            "actuator_id": 4
+          },
+          "value": 1
+        },
+        "format": {
+          "unit": "",
+          "decimals": 0
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_flow_product",
+        "view_id": "main",
+        "widget_id": "w_flow_product",
+        "element_id": "flow_product",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 6,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "mA",
+          "decimals": 2
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_valve_product",
+        "view_id": "main",
+        "widget_id": "w_valve_product",
+        "element_id": "valve_product",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 5,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "set_value",
+          "target": {
+            "actuator_id": 5
+          },
+          "value": 0
+        },
+        "format": {
+          "unit": "V",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "bottom",
+          "dx": -30,
+          "dy": 48
+        }
+      },
+      {
+        "binding_id": "b_tank_product",
+        "view_id": "main",
+        "widget_id": "w_tank_product",
+        "element_id": "tank_product",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 4,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "°C",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_valve_out",
+        "view_id": "main",
+        "widget_id": "w_valve_out",
+        "element_id": "valve_out",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 1,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "toggle",
+          "target": {
+            "actuator_id": 1
+          },
+          "value": 1
+        },
+        "format": {
+          "unit": "",
+          "decimals": 0
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_sensor_jacket",
+        "view_id": "main",
+        "widget_id": "w_sensor_jacket",
+        "element_id": "sensor_jacket",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 3,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "°C",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_switch_door",
+        "view_id": "main",
+        "widget_id": "w_switch_door",
+        "element_id": "switch_door",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 2,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "",
+          "decimals": 0
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "bottom",
+          "dx": 0,
+          "dy": 36
+        }
+      }
+    ],
+    "styles": [
+      {
+        "style_id": "s_temp_ok",
+        "view_id": "main",
+        "target": {
+          "binding_id": "b_reactor"
+        },
+        "when": {
+          "type": "sensor_cmp",
+          "sensor_id": 1,
+          "field": "value",
+          "op": "<",
+          "value": 500
+        },
+        "apply": {
+          "classes_add_widget": [
+            "ok-green"
+          ],
+          "classes_remove_widget": [
+            "warn-yellow",
+            "alarm-red"
+          ],
+          "classes_add_svg": [
+            "ok-green"
+          ],
+          "classes_remove_svg": [
+            "warn-yellow",
+            "alarm-red"
+          ],
+          "classes_add": [
+            "ok-green"
+          ],
+          "classes_remove": [
+            "warn-yellow",
+            "alarm-red"
+          ]
+        },
+        "priority": 50,
+        "meta": {
+          "generator": "threshold_wizard",
+          "level": "ok",
+          "warn": 500,
+          "alarm": 580
+        }
+      },
+      {
+        "style_id": "s_temp_warn",
+        "view_id": "main",
+        "target": {
+          "binding_id": "b_reactor"
+        },
+        "when": {
+          "type": "sensor_cmp",
+          "sensor_id": 1,
+          "field": "value",
+          "op": ">=",
+          "value": 500
+        },
+        "apply": {
+          "classes_add_widget": [
+            "warn-yellow"
+          ],
+          "classes_remove_widget": [
+            "ok-green"
+          ],
+          "classes_add_svg": [
+            "warn-yellow"
+          ],
+          "classes_remove_svg": [
+            "ok-green"
+          ],
+          "classes_add": [
+            "warn-yellow"
+          ],
+          "classes_remove": [
+            "ok-green"
+          ]
+        },
+        "priority": 60,
+        "meta": {
+          "generator": "threshold_wizard",
+          "level": "warn",
+          "warn": 500,
+          "alarm": 580
+        }
+      },
+      {
+        "style_id": "s_temp_alarm",
+        "view_id": "main",
+        "target": {
+          "binding_id": "b_reactor"
+        },
+        "when": {
+          "type": "sensor_cmp",
+          "sensor_id": 1,
+          "field": "value",
+          "op": ">=",
+          "value": 580
+        },
+        "apply": {
+          "classes_add_widget": [
+            "alarm-red"
+          ],
+          "classes_remove_widget": [
+            "warn-yellow",
+            "ok-green"
+          ],
+          "classes_add_svg": [
+            "alarm-red"
+          ],
+          "classes_remove_svg": [
+            "warn-yellow",
+            "ok-green"
+          ],
+          "classes_add": [
+            "alarm-red"
+          ],
+          "classes_remove": [
+            "warn-yellow",
+            "ok-green"
+          ]
+        },
+        "priority": 70,
+        "meta": {
+          "generator": "threshold_wizard",
+          "level": "alarm",
+          "warn": 500,
+          "alarm": 580
+        }
+      },
+      {
+        "style_id": "s_level_low",
+        "view_id": "main",
+        "target": {
+          "binding_id": "b_tank_feed"
+        },
+        "when": {
+          "type": "sensor_cmp",
+          "sensor_id": 1,
+          "field": "value",
+          "op": "<",
+          "value": 15
+        },
+        "apply": {
+          "classes_add_widget": [
+            "warn-yellow"
+          ],
+          "classes_remove_widget": [],
+          "classes_add_svg": [
+            "warn-yellow"
+          ],
+          "classes_remove_svg": [],
+          "classes_add": [
+            "warn-yellow"
+          ],
+          "classes_remove": []
+        },
+        "priority": 50,
+        "meta": {
+          "generator": "manual"
+        }
+      }
+    ],
+    "alarms": [
+      {
+        "alarm_id": "a_reactor_high",
+        "view_id": "main",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 1,
+          "field": "value"
+        },
+        "condition": {
+          "type": "sensor_cmp",
+          "sensor_id": 1,
+          "field": "value",
+          "op": ">=",
+          "value": 580
+        },
+        "severity": "CRITICAL",
+        "latching": true,
+        "ack_required": true,
+        "message": "Reactor temperature high",
+        "target": {
+          "binding_id": "b_reactor"
+        },
+        "apply": {
+          "classes_add_widget": [
+            "alarm-red",
+            "hmi-anim-blink"
+          ],
+          "classes_remove_widget": [],
+          "classes_add_svg": [
+            "alarm-red",
+            "hmi-anim-blink"
+          ],
+          "classes_remove_svg": [],
+          "classes_add": [
+            "alarm-red",
+            "hmi-anim-blink"
+          ],
+          "classes_remove": []
+        },
+        "visual": {
+          "blink": true,
+          "blink_class": "hmi-anim-blink"
+        },
+        "meta": {
+          "generator": "threshold_wizard"
+        }
+      },
+      {
+        "alarm_id": "a_pressure_high",
+        "view_id": "main",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 2,
+          "field": "value"
+        },
+        "condition": {
+          "type": "sensor_cmp",
+          "sensor_id": 2,
+          "field": "value",
+          "op": ">=",
+          "value": 12.5
+        },
+        "severity": "WARN",
+        "latching": false,
+        "ack_required": false,
+        "message": "Reactor pressure high",
+        "target": {
+          "binding_id": "b_pressure_reactor"
+        },
+        "apply": {
+          "classes_add_widget": [
+            "warn-yellow"
+          ],
+          "classes_remove_widget": [],
+          "classes_add_svg": [
+            "warn-yellow"
+          ],
+          "classes_remove_svg": [],
+          "classes_add": [
+            "warn-yellow"
+          ],
+          "classes_remove": []
+        },
+        "visual": {
+          "blink": true,
+          "blink_class": "hmi-anim-blink"
+        },
+        "meta": {
+          "generator": "threshold_wizard"
+        }
+      },
+      {
+        "alarm_id": "a_feed_low",
+        "view_id": "main",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 1,
+          "field": "value"
+        },
+        "condition": {
+          "type": "sensor_cmp",
+          "sensor_id": 1,
+          "field": "value",
+          "op": "<",
+          "value": 8
+        },
+        "severity": "INFO",
+        "latching": false,
+        "ack_required": false,
+        "message": "Feed tank level low",
+        "target": {
+          "binding_id": "b_tank_feed"
+        },
+        "apply": {
+          "classes_add_widget": [
+            "info-blue"
+          ],
+          "classes_remove_widget": [],
+          "classes_add_svg": [
+            "info-blue"
+          ],
+          "classes_remove_svg": [],
+          "classes_add": [
+            "info-blue"
+          ],
+          "classes_remove": []
+        },
+        "visual": {
+          "blink": false,
+          "blink_class": ""
+        },
+        "meta": {
+          "generator": "manual"
+        }
+      }
+    ],
+    "event_animations": [
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_pump_feed",
+        "name": "Feed pump running",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "signal",
+          "source": {
+            "kind": "actuator",
+            "actuator_id": 2,
+            "field": "value"
+          },
+          "operator": "truthy",
+          "value": 1,
+          "event_name": "",
+          "alarm_id": "",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "pump_feed",
+          "part_selector": "[data-pf-state-target=\"rotor\"]"
+        },
+        "effect": {
+          "preset": "rotate",
+          "type": "rotate",
+          "color": "#22c55e",
+          "secondary_color": "#f59e0b",
+          "duration_ms": 1200,
+          "intensity": 1.08,
+          "level": 0.72,
+          "opacity": 0.55
+        }
+      },
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_pump_cooling",
+        "name": "Cooling pump running",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "signal",
+          "source": {
+            "kind": "actuator",
+            "actuator_id": 4,
+            "field": "value"
+          },
+          "operator": "truthy",
+          "value": 1,
+          "event_name": "",
+          "alarm_id": "",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "cooling_pump",
+          "part_selector": "[data-pf-state-target=\"rotor\"]"
+        },
+        "effect": {
+          "preset": "rotate",
+          "type": "rotate",
+          "color": "#38bdf8",
+          "secondary_color": "#f59e0b",
+          "duration_ms": 1200,
+          "intensity": 1.08,
+          "level": 0.72,
+          "opacity": 0.55
+        }
+      },
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_heater",
+        "name": "Heater glow",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "signal",
+          "source": {
+            "kind": "actuator",
+            "actuator_id": 3,
+            "field": "value"
+          },
+          "operator": ">",
+          "value": 0.5,
+          "event_name": "",
+          "alarm_id": "",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "heater",
+          "part_selector": "[data-pf-state-target=\"heat\"]"
+        },
+        "effect": {
+          "preset": "temperature",
+          "type": "temperature",
+          "color": "#ef4444",
+          "secondary_color": "#f59e0b",
+          "duration_ms": 1800,
+          "intensity": 1.3,
+          "level": 0.72,
+          "opacity": 0.55
+        }
+      },
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_reactor_heat",
+        "name": "Reactor jacket heating",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "signal",
+          "source": {
+            "kind": "state",
+            "state_id": 1,
+            "field": "value_id"
+          },
+          "operator": "==",
+          "value": 1,
+          "event_name": "",
+          "alarm_id": "",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "reactor",
+          "part_selector": "[data-pf-state-target=\"heat\"]"
+        },
+        "effect": {
+          "preset": "color_stroke",
+          "type": "stroke",
+          "color": "#ef4444",
+          "secondary_color": "#f59e0b",
+          "duration_ms": 1000,
+          "intensity": 1.2,
+          "level": 0.72,
+          "opacity": 0.55
+        }
+      },
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_level",
+        "name": "Feed tank level",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "signal",
+          "source": {
+            "kind": "sensor",
+            "sensor_id": 1,
+            "field": "value"
+          },
+          "operator": ">=",
+          "value": 0,
+          "event_name": "",
+          "alarm_id": "",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "tank_feed",
+          "part_selector": "[data-pf-state-target=\"level\"]"
+        },
+        "effect": {
+          "preset": "level",
+          "type": "level",
+          "color": "#0ea5e9",
+          "secondary_color": "#f59e0b",
+          "duration_ms": 800,
+          "intensity": 1.0,
+          "level": 0.5,
+          "opacity": 0.55
+        }
+      },
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_valve_out",
+        "name": "Outlet valve open",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "signal",
+          "source": {
+            "kind": "actuator",
+            "actuator_id": 1,
+            "field": "value"
+          },
+          "operator": "truthy",
+          "value": 1,
+          "event_name": "",
+          "alarm_id": "",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "valve_out",
+          "part_selector": "[data-pf-state-target=\"valve\"]"
+        },
+        "effect": {
+          "preset": "color_fill",
+          "type": "fill",
+          "color": "#22c55e",
+          "secondary_color": "#ef4444",
+          "duration_ms": 600,
+          "intensity": 1.0,
+          "level": 0.72,
+          "opacity": 0.55
+        }
+      },
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_alarm_reactor",
+        "name": "Reactor alarm pulse",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "alarm",
+          "source": null,
+          "operator": ">=",
+          "value": 1,
+          "event_name": "",
+          "alarm_id": "a_reactor_high",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "reactor",
+          "part_selector": ""
+        },
+        "effect": {
+          "preset": "pulse",
+          "type": "pulse",
+          "color": "#ef4444",
+          "secondary_color": "#f59e0b",
+          "duration_ms": 900,
+          "intensity": 1.15,
+          "level": 0.72,
+          "opacity": 0.55
+        }
+      }
+    ],
+    "policy": {
+      "auto_create_widgets": false,
+      "button_policy": "optional_explicit_only",
+      "process_symbol_drop_policy": "never_create_control"
+    }
+  },
+  "hmi": {
+    "version": 2,
+    "active_view_id": "main",
+    "views": [
+      {
+        "view_id": "main",
+        "name": "Reactor Overview",
+        "svg_ref": "main",
+        "tags": [
+          "default",
+          "v64"
+        ],
+        "config": {
+          "background": {
+            "mode": "auto",
+            "color": ""
+          }
+        }
+      }
+    ],
+    "widgets": [
+      {
+        "widget_id": "w_tank_feed",
+        "type": "text",
+        "name": "Feed Tank Level",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_pump_feed",
+        "type": "toggle",
+        "name": "Feed Pump",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "primary",
+          "size": "sm",
+          "shape": "pill",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "label_on": "ON",
+          "label_off": "OFF",
+          "sync_mode": "follow_source"
+        }
+      },
+      {
+        "widget_id": "w_valve_feed",
+        "type": "toggle",
+        "name": "Feed Valve",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "primary",
+          "size": "sm",
+          "shape": "pill",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "label_on": "ON",
+          "label_off": "OFF",
+          "sync_mode": "follow_source"
+        }
+      },
+      {
+        "widget_id": "w_reactor",
+        "type": "text",
+        "name": "Reactor Temperature",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_heater",
+        "type": "slider",
+        "name": "Heater Output",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "label": "Heater Output",
+          "unit": "V"
+        }
+      },
+      {
+        "widget_id": "w_stirrer",
+        "type": "slider",
+        "name": "Stirrer Speed",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "min": 0,
+          "max": 65535,
+          "step": 1,
+          "label": "Stirrer Speed",
+          "unit": ""
+        }
+      },
+      {
+        "widget_id": "w_pressure_reactor",
+        "type": "text",
+        "name": "Reactor Pressure",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_valve_vent",
+        "type": "toggle",
+        "name": "Vent Valve",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "primary",
+          "size": "sm",
+          "shape": "pill",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "label_on": "ON",
+          "label_off": "OFF",
+          "sync_mode": "follow_source"
+        }
+      },
+      {
+        "widget_id": "w_condenser",
+        "type": "text",
+        "name": "Condenser Temperature",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_cooling_pump",
+        "type": "toggle",
+        "name": "Cooling Pump",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "primary",
+          "size": "sm",
+          "shape": "pill",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "label_on": "ON",
+          "label_off": "OFF",
+          "sync_mode": "follow_source"
+        }
+      },
+      {
+        "widget_id": "w_flow_product",
+        "type": "text",
+        "name": "Product Flow",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_valve_product",
+        "type": "slider",
+        "name": "Product Valve Position",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "label": "Product Valve Position",
+          "unit": "V"
+        }
+      },
+      {
+        "widget_id": "w_tank_product",
+        "type": "text",
+        "name": "Product Temperature",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_valve_out",
+        "type": "toggle",
+        "name": "Outlet Valve",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "primary",
+          "size": "sm",
+          "shape": "pill",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "label_on": "ON",
+          "label_off": "OFF",
+          "sync_mode": "follow_source"
+        }
+      },
+      {
+        "widget_id": "w_sensor_jacket",
+        "type": "text",
+        "name": "Jacket Temperature",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "replace_text",
+          "prefix": "",
+          "suffix": "",
+          "fallback": "--"
+        }
+      },
+      {
+        "widget_id": "w_switch_door",
+        "type": "indicator",
+        "name": "Hatch Closed",
+        "view_id": "main",
+        "origin": "explicit",
+        "auto_created": false,
+        "config": {
+          "variant": "default",
+          "size": "sm",
+          "shape": "rounded",
+          "classes": [],
+          "bg_color": "",
+          "text_color": "",
+          "border_color": "",
+          "border_width": 1,
+          "svg_target_classes": [],
+          "mode": "class",
+          "default_state": "ok",
+          "states": [
+            {
+              "name": "ok",
+              "class": "ok-green"
+            },
+            {
+              "name": "warn",
+              "class": "warn-yellow"
+            },
+            {
+              "name": "alarm",
+              "class": "alarm-red"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_id": "b_tank_feed",
+        "view_id": "main",
+        "widget_id": "w_tank_feed",
+        "element_id": "tank_feed",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 1,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "%",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_pump_feed",
+        "view_id": "main",
+        "widget_id": "w_pump_feed",
+        "element_id": "pump_feed",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 2,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "toggle",
+          "target": {
+            "actuator_id": 2
+          },
+          "value": 1
+        },
+        "format": {
+          "unit": "",
+          "decimals": 0
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_valve_feed",
+        "view_id": "main",
+        "widget_id": "w_valve_feed",
+        "element_id": "valve_feed",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 1,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "toggle",
+          "target": {
+            "actuator_id": 1
+          },
+          "value": 1
+        },
+        "format": {
+          "unit": "",
+          "decimals": 0
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_reactor",
+        "view_id": "main",
+        "widget_id": "w_reactor",
+        "element_id": "reactor",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 1,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "°C",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_heater",
+        "view_id": "main",
+        "widget_id": "w_heater",
+        "element_id": "heater",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 3,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "set_value",
+          "target": {
+            "actuator_id": 3
+          },
+          "value": 0
+        },
+        "format": {
+          "unit": "V",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "bottom",
+          "dx": 20,
+          "dy": 48
+        }
+      },
+      {
+        "binding_id": "b_stirrer",
+        "view_id": "main",
+        "widget_id": "w_stirrer",
+        "element_id": "stirrer",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 1,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "set_value",
+          "target": {
+            "actuator_id": 1
+          },
+          "value": 0
+        },
+        "format": {
+          "unit": "",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -40
+        }
+      },
+      {
+        "binding_id": "b_pressure_reactor",
+        "view_id": "main",
+        "widget_id": "w_pressure_reactor",
+        "element_id": "pressure_reactor",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 2,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "mA",
+          "decimals": 2
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_valve_vent",
+        "view_id": "main",
+        "widget_id": "w_valve_vent",
+        "element_id": "valve_vent",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 2,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "toggle",
+          "target": {
+            "actuator_id": 2
+          },
+          "value": 1
+        },
+        "format": {
+          "unit": "",
+          "decimals": 0
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "bottom",
+          "dx": 0,
+          "dy": 36
+        }
+      },
+      {
+        "binding_id": "b_condenser",
+        "view_id": "main",
+        "widget_id": "w_condenser",
+        "element_id": "condenser",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 5,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "°C",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_cooling_pump",
+        "view_id": "main",
+        "widget_id": "w_cooling_pump",
+        "element_id": "cooling_pump",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 4,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "toggle",
+          "target": {
+            "actuator_id": 4
+          },
+          "value": 1
+        },
+        "format": {
+          "unit": "",
+          "decimals": 0
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_flow_product",
+        "view_id": "main",
+        "widget_id": "w_flow_product",
+        "element_id": "flow_product",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 6,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "mA",
+          "decimals": 2
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_valve_product",
+        "view_id": "main",
+        "widget_id": "w_valve_product",
+        "element_id": "valve_product",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 5,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "set_value",
+          "target": {
+            "actuator_id": 5
+          },
+          "value": 0
+        },
+        "format": {
+          "unit": "V",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "bottom",
+          "dx": -30,
+          "dy": 48
+        }
+      },
+      {
+        "binding_id": "b_tank_product",
+        "view_id": "main",
+        "widget_id": "w_tank_product",
+        "element_id": "tank_product",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 4,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "°C",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_valve_out",
+        "view_id": "main",
+        "widget_id": "w_valve_out",
+        "element_id": "valve_out",
+        "source": {
+          "kind": "actuator",
+          "actuator_id": 1,
+          "field": "value"
+        },
+        "interaction": {
+          "action": "actuator_set",
+          "mode": "toggle",
+          "target": {
+            "actuator_id": 1
+          },
+          "value": 1
+        },
+        "format": {
+          "unit": "",
+          "decimals": 0
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_sensor_jacket",
+        "view_id": "main",
+        "widget_id": "w_sensor_jacket",
+        "element_id": "sensor_jacket",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 3,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "°C",
+          "decimals": 1
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "top",
+          "dx": 0,
+          "dy": -22
+        }
+      },
+      {
+        "binding_id": "b_switch_door",
+        "view_id": "main",
+        "widget_id": "w_switch_door",
+        "element_id": "switch_door",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 2,
+          "field": "value"
+        },
+        "interaction": null,
+        "format": {
+          "unit": "",
+          "decimals": 0
+        },
+        "transform": {
+          "scale": 1,
+          "offset": 0,
+          "clamp": [
+            null,
+            null
+          ]
+        },
+        "placement": {
+          "anchor": "bottom",
+          "dx": 0,
+          "dy": 36
+        }
+      }
+    ],
+    "styles": [
+      {
+        "style_id": "s_temp_ok",
+        "view_id": "main",
+        "target": {
+          "binding_id": "b_reactor"
+        },
+        "when": {
+          "type": "sensor_cmp",
+          "sensor_id": 1,
+          "field": "value",
+          "op": "<",
+          "value": 500
+        },
+        "apply": {
+          "classes_add_widget": [
+            "ok-green"
+          ],
+          "classes_remove_widget": [
+            "warn-yellow",
+            "alarm-red"
+          ],
+          "classes_add_svg": [
+            "ok-green"
+          ],
+          "classes_remove_svg": [
+            "warn-yellow",
+            "alarm-red"
+          ],
+          "classes_add": [
+            "ok-green"
+          ],
+          "classes_remove": [
+            "warn-yellow",
+            "alarm-red"
+          ]
+        },
+        "priority": 50,
+        "meta": {
+          "generator": "threshold_wizard",
+          "level": "ok",
+          "warn": 500,
+          "alarm": 580
+        }
+      },
+      {
+        "style_id": "s_temp_warn",
+        "view_id": "main",
+        "target": {
+          "binding_id": "b_reactor"
+        },
+        "when": {
+          "type": "sensor_cmp",
+          "sensor_id": 1,
+          "field": "value",
+          "op": ">=",
+          "value": 500
+        },
+        "apply": {
+          "classes_add_widget": [
+            "warn-yellow"
+          ],
+          "classes_remove_widget": [
+            "ok-green"
+          ],
+          "classes_add_svg": [
+            "warn-yellow"
+          ],
+          "classes_remove_svg": [
+            "ok-green"
+          ],
+          "classes_add": [
+            "warn-yellow"
+          ],
+          "classes_remove": [
+            "ok-green"
+          ]
+        },
+        "priority": 60,
+        "meta": {
+          "generator": "threshold_wizard",
+          "level": "warn",
+          "warn": 500,
+          "alarm": 580
+        }
+      },
+      {
+        "style_id": "s_temp_alarm",
+        "view_id": "main",
+        "target": {
+          "binding_id": "b_reactor"
+        },
+        "when": {
+          "type": "sensor_cmp",
+          "sensor_id": 1,
+          "field": "value",
+          "op": ">=",
+          "value": 580
+        },
+        "apply": {
+          "classes_add_widget": [
+            "alarm-red"
+          ],
+          "classes_remove_widget": [
+            "warn-yellow",
+            "ok-green"
+          ],
+          "classes_add_svg": [
+            "alarm-red"
+          ],
+          "classes_remove_svg": [
+            "warn-yellow",
+            "ok-green"
+          ],
+          "classes_add": [
+            "alarm-red"
+          ],
+          "classes_remove": [
+            "warn-yellow",
+            "ok-green"
+          ]
+        },
+        "priority": 70,
+        "meta": {
+          "generator": "threshold_wizard",
+          "level": "alarm",
+          "warn": 500,
+          "alarm": 580
+        }
+      },
+      {
+        "style_id": "s_level_low",
+        "view_id": "main",
+        "target": {
+          "binding_id": "b_tank_feed"
+        },
+        "when": {
+          "type": "sensor_cmp",
+          "sensor_id": 1,
+          "field": "value",
+          "op": "<",
+          "value": 15
+        },
+        "apply": {
+          "classes_add_widget": [
+            "warn-yellow"
+          ],
+          "classes_remove_widget": [],
+          "classes_add_svg": [
+            "warn-yellow"
+          ],
+          "classes_remove_svg": [],
+          "classes_add": [
+            "warn-yellow"
+          ],
+          "classes_remove": []
+        },
+        "priority": 50,
+        "meta": {
+          "generator": "manual"
+        }
+      }
+    ],
+    "alarms": [
+      {
+        "alarm_id": "a_reactor_high",
+        "view_id": "main",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 1,
+          "field": "value"
+        },
+        "condition": {
+          "type": "sensor_cmp",
+          "sensor_id": 1,
+          "field": "value",
+          "op": ">=",
+          "value": 580
+        },
+        "severity": "CRITICAL",
+        "latching": true,
+        "ack_required": true,
+        "message": "Reactor temperature high",
+        "target": {
+          "binding_id": "b_reactor"
+        },
+        "apply": {
+          "classes_add_widget": [
+            "alarm-red",
+            "hmi-anim-blink"
+          ],
+          "classes_remove_widget": [],
+          "classes_add_svg": [
+            "alarm-red",
+            "hmi-anim-blink"
+          ],
+          "classes_remove_svg": [],
+          "classes_add": [
+            "alarm-red",
+            "hmi-anim-blink"
+          ],
+          "classes_remove": []
+        },
+        "visual": {
+          "blink": true,
+          "blink_class": "hmi-anim-blink"
+        },
+        "meta": {
+          "generator": "threshold_wizard"
+        }
+      },
+      {
+        "alarm_id": "a_pressure_high",
+        "view_id": "main",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 2,
+          "field": "value"
+        },
+        "condition": {
+          "type": "sensor_cmp",
+          "sensor_id": 2,
+          "field": "value",
+          "op": ">=",
+          "value": 12.5
+        },
+        "severity": "WARN",
+        "latching": false,
+        "ack_required": false,
+        "message": "Reactor pressure high",
+        "target": {
+          "binding_id": "b_pressure_reactor"
+        },
+        "apply": {
+          "classes_add_widget": [
+            "warn-yellow"
+          ],
+          "classes_remove_widget": [],
+          "classes_add_svg": [
+            "warn-yellow"
+          ],
+          "classes_remove_svg": [],
+          "classes_add": [
+            "warn-yellow"
+          ],
+          "classes_remove": []
+        },
+        "visual": {
+          "blink": true,
+          "blink_class": "hmi-anim-blink"
+        },
+        "meta": {
+          "generator": "threshold_wizard"
+        }
+      },
+      {
+        "alarm_id": "a_feed_low",
+        "view_id": "main",
+        "source": {
+          "kind": "sensor",
+          "sensor_id": 1,
+          "field": "value"
+        },
+        "condition": {
+          "type": "sensor_cmp",
+          "sensor_id": 1,
+          "field": "value",
+          "op": "<",
+          "value": 8
+        },
+        "severity": "INFO",
+        "latching": false,
+        "ack_required": false,
+        "message": "Feed tank level low",
+        "target": {
+          "binding_id": "b_tank_feed"
+        },
+        "apply": {
+          "classes_add_widget": [
+            "info-blue"
+          ],
+          "classes_remove_widget": [],
+          "classes_add_svg": [
+            "info-blue"
+          ],
+          "classes_remove_svg": [],
+          "classes_add": [
+            "info-blue"
+          ],
+          "classes_remove": []
+        },
+        "visual": {
+          "blink": false,
+          "blink_class": ""
+        },
+        "meta": {
+          "generator": "manual"
+        }
+      }
+    ],
+    "event_animations": [
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_pump_feed",
+        "name": "Feed pump running",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "signal",
+          "source": {
+            "kind": "actuator",
+            "actuator_id": 2,
+            "field": "value"
+          },
+          "operator": "truthy",
+          "value": 1,
+          "event_name": "",
+          "alarm_id": "",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "pump_feed",
+          "part_selector": "[data-pf-state-target=\"rotor\"]"
+        },
+        "effect": {
+          "preset": "rotate",
+          "type": "rotate",
+          "color": "#22c55e",
+          "secondary_color": "#f59e0b",
+          "duration_ms": 1200,
+          "intensity": 1.08,
+          "level": 0.72,
+          "opacity": 0.55
+        }
+      },
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_pump_cooling",
+        "name": "Cooling pump running",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "signal",
+          "source": {
+            "kind": "actuator",
+            "actuator_id": 4,
+            "field": "value"
+          },
+          "operator": "truthy",
+          "value": 1,
+          "event_name": "",
+          "alarm_id": "",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "cooling_pump",
+          "part_selector": "[data-pf-state-target=\"rotor\"]"
+        },
+        "effect": {
+          "preset": "rotate",
+          "type": "rotate",
+          "color": "#38bdf8",
+          "secondary_color": "#f59e0b",
+          "duration_ms": 1200,
+          "intensity": 1.08,
+          "level": 0.72,
+          "opacity": 0.55
+        }
+      },
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_heater",
+        "name": "Heater glow",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "signal",
+          "source": {
+            "kind": "actuator",
+            "actuator_id": 3,
+            "field": "value"
+          },
+          "operator": ">",
+          "value": 0.5,
+          "event_name": "",
+          "alarm_id": "",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "heater",
+          "part_selector": "[data-pf-state-target=\"heat\"]"
+        },
+        "effect": {
+          "preset": "temperature",
+          "type": "temperature",
+          "color": "#ef4444",
+          "secondary_color": "#f59e0b",
+          "duration_ms": 1800,
+          "intensity": 1.3,
+          "level": 0.72,
+          "opacity": 0.55
+        }
+      },
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_reactor_heat",
+        "name": "Reactor jacket heating",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "signal",
+          "source": {
+            "kind": "state",
+            "state_id": 1,
+            "field": "value_id"
+          },
+          "operator": "==",
+          "value": 1,
+          "event_name": "",
+          "alarm_id": "",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "reactor",
+          "part_selector": "[data-pf-state-target=\"heat\"]"
+        },
+        "effect": {
+          "preset": "color_stroke",
+          "type": "stroke",
+          "color": "#ef4444",
+          "secondary_color": "#f59e0b",
+          "duration_ms": 1000,
+          "intensity": 1.2,
+          "level": 0.72,
+          "opacity": 0.55
+        }
+      },
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_level",
+        "name": "Feed tank level",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "signal",
+          "source": {
+            "kind": "sensor",
+            "sensor_id": 1,
+            "field": "value"
+          },
+          "operator": ">=",
+          "value": 0,
+          "event_name": "",
+          "alarm_id": "",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "tank_feed",
+          "part_selector": "[data-pf-state-target=\"level\"]"
+        },
+        "effect": {
+          "preset": "level",
+          "type": "level",
+          "color": "#0ea5e9",
+          "secondary_color": "#f59e0b",
+          "duration_ms": 800,
+          "intensity": 1.0,
+          "level": 0.5,
+          "opacity": 0.55
+        }
+      },
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_valve_out",
+        "name": "Outlet valve open",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "signal",
+          "source": {
+            "kind": "actuator",
+            "actuator_id": 1,
+            "field": "value"
+          },
+          "operator": "truthy",
+          "value": 1,
+          "event_name": "",
+          "alarm_id": "",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "valve_out",
+          "part_selector": "[data-pf-state-target=\"valve\"]"
+        },
+        "effect": {
+          "preset": "color_fill",
+          "type": "fill",
+          "color": "#22c55e",
+          "secondary_color": "#ef4444",
+          "duration_ms": 600,
+          "intensity": 1.0,
+          "level": 0.72,
+          "opacity": 0.55
+        }
+      },
+      {
+        "schema": "plant-factory.svg-event-animation",
+        "schema_version": 1,
+        "animation_id": "svg_anim_alarm_reactor",
+        "name": "Reactor alarm pulse",
+        "enabled": true,
+        "view_id": "main",
+        "trigger": {
+          "type": "alarm",
+          "source": null,
+          "operator": ">=",
+          "value": 1,
+          "event_name": "",
+          "alarm_id": "a_reactor_high",
+          "mode": "while_true",
+          "hold_ms": 1600
+        },
+        "target": {
+          "element_id": "reactor",
+          "part_selector": ""
+        },
+        "effect": {
+          "preset": "pulse",
+          "type": "pulse",
+          "color": "#ef4444",
+          "secondary_color": "#f59e0b",
+          "duration_ms": 900,
+          "intensity": 1.15,
+          "level": 0.72,
+          "opacity": 0.55
+        }
+      }
+    ],
+    "policy": {
+      "auto_create_widgets": false,
+      "button_policy": "optional_explicit_only",
+      "process_symbol_drop_policy": "never_create_control"
+    }
+  },
+  "hmi_ui_report": {
+    "dropped_bindings": [],
+    "kept_bindings": 16,
+    "event_animations": {
+      "valid": true,
+      "count": 7,
+      "errors": [],
+      "warnings": []
+    },
+    "plant_drawing": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "counts": {}
+    }
+  },
+  "elements": [
+    {
+      "id": "tank_feed",
+      "templateId": "tank",
+      "name": "Feed Tank",
+      "tag": "T-101",
+      "x": 60,
+      "y": 140,
+      "width": 90,
+      "height": 120,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "pump_feed",
+      "templateId": "centrifugal-pump",
+      "name": "Feed Pump",
+      "tag": "P-101",
+      "x": 200,
+      "y": 300,
+      "width": 90,
+      "height": 80,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "valve_feed",
+      "templateId": "valve",
+      "name": "Feed Valve",
+      "tag": "V-101",
+      "x": 330,
+      "y": 318,
+      "width": 60,
+      "height": 44,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "reactor",
+      "templateId": "jacketed-reactor",
+      "name": "Main Reactor",
+      "tag": "R-201",
+      "x": 440,
+      "y": 150,
+      "width": 140,
+      "height": 190,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "heater",
+      "templateId": "heater",
+      "name": "Heating Coil",
+      "tag": "E-201",
+      "x": 600,
+      "y": 250,
+      "width": 80,
+      "height": 70,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "stirrer",
+      "templateId": "motor",
+      "name": "Stirrer Motor",
+      "tag": "M-201",
+      "x": 470,
+      "y": 70,
+      "width": 80,
+      "height": 60,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "pressure_reactor",
+      "templateId": "instrument",
+      "name": "Reactor Pressure",
+      "tag": "PT-201",
+      "x": 610,
+      "y": 130,
+      "width": 56,
+      "height": 56,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "valve_vent",
+      "templateId": "valve",
+      "name": "Vent Valve",
+      "tag": "V-202",
+      "x": 640,
+      "y": 60,
+      "width": 60,
+      "height": 44,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "condenser",
+      "templateId": "heat-exchanger",
+      "name": "Condenser",
+      "tag": "E-301",
+      "x": 760,
+      "y": 150,
+      "width": 100,
+      "height": 80,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "cooling_pump",
+      "templateId": "centrifugal-pump",
+      "name": "Cooling Pump",
+      "tag": "P-301",
+      "x": 770,
+      "y": 290,
+      "width": 90,
+      "height": 80,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "flow_product",
+      "templateId": "instrument",
+      "name": "Product Flow",
+      "tag": "FT-301",
+      "x": 900,
+      "y": 260,
+      "width": 56,
+      "height": 56,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "valve_product",
+      "templateId": "control-valve",
+      "name": "Product Control Valve",
+      "tag": "FCV-301",
+      "x": 900,
+      "y": 330,
+      "width": 60,
+      "height": 50,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "tank_product",
+      "templateId": "tank",
+      "name": "Product Tank",
+      "tag": "T-301",
+      "x": 1010,
+      "y": 230,
+      "width": 90,
+      "height": 120,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "valve_out",
+      "templateId": "valve",
+      "name": "Outlet Valve",
+      "tag": "V-302",
+      "x": 1020,
+      "y": 380,
+      "width": 60,
+      "height": 44,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "sensor_jacket",
+      "templateId": "instrument",
+      "name": "Jacket Temperature",
+      "tag": "TT-202",
+      "x": 380,
+      "y": 190,
+      "width": 56,
+      "height": 56,
+      "standard": "PF-PID-V1"
+    },
+    {
+      "id": "switch_door",
+      "templateId": "switch",
+      "name": "Hatch Switch",
+      "tag": "ZS-201",
+      "x": 380,
+      "y": 110,
+      "width": 56,
+      "height": 40,
+      "standard": "PF-PID-V1"
+    }
+  ],
+  "connections": [],
+  "plant_drawing": {
+    "schema": "plant-factory.plant-drawing",
+    "version": 1,
+    "entities": []
+  }
+}

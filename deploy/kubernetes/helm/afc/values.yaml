@@ -1,0 +1,174 @@
+# Default values for the AFC Helm chart (independent deploy layer, see ../../README_DE.md)
+
+image:
+  repository: afc
+  tag: "0.0.1"
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+# One active instance is the production shape of V0.001.  The HA preview below
+# adds read-only standby replicas that replicate the register snapshot.
+replicaCount: 1
+
+ha:
+  enabled: false                 # NOT production ready: static roles, no election, no fail-over
+  standbyReplicas: 1
+  syncIntervalSeconds: 30
+
+service:
+  type: ClusterIP
+  webPort: 8080
+  wssPort: 8081
+  annotations: {}
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+    # nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"   # keep WebSockets open
+    # nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+  host: afc.example.org
+  tls:
+    enabled: false
+    secretName: afc-ingress-tls
+  # Browsers connect to this public WebSocket URL (rendered into server.wss.public_url)
+  websocketPublicUrl: ""          # e.g. wss://afc.example.org/ws/afc/v1
+
+tls:
+  # Certificate stores as Kubernetes secrets (type kubernetes.io/tls + ca.crt).
+  # Files are projected as server.crt / server.key / ca.crt into cfg/certs/<store>/.
+  controlWeb:
+    enabled: false
+    secretName: afc-tls-control-web
+  wss:
+    enabled: false
+    secretName: afc-tls-wss
+  upstreamCa:
+    enabled: false
+    secretName: afc-upstream-ca   # generic secret with key ca.crt
+
+secrets:
+  # Existing secret holding AFC_PROXY_PASSWORD / AFC_PROXY_BEARER / AFC_ACCESS_TOKEN (optional).
+  existingSecret: ""
+  # Inline values create a secret (only for labs - prefer existingSecret / external secret operators).
+  proxyPassword: ""
+  proxyBearer: ""
+  accessToken: ""
+  readonlyToken: ""
+
+persistence:
+  enabled: true
+  size: 1Gi
+  storageClass: ""
+  accessModes: [ReadWriteOnce]
+
+plants:
+  # Mount additional plant packages (cfg/plants/<id>/) from a ConfigMap or PVC.
+  existingConfigMap: ""
+
+resources:
+  requests: {cpu: 100m, memory: 192Mi}
+  limits: {cpu: "1", memory: 512Mi}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  fsGroup: 10001
+  seccompProfile: {type: RuntimeDefault}
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities: {drop: [ALL]}
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+podAnnotations: {}
+podLabels: {}
+priorityClassName: ""
+terminationGracePeriodSeconds: 30
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+networkPolicy:
+  enabled: false
+  ingressNamespaces: []          # namespaces allowed to reach the pods (e.g. ingress-nginx)
+  egressCidrs: []                # Proxy Gateway addresses, e.g. 10.0.0.0/8
+
+serviceMonitor:
+  enabled: false                 # Prometheus operator
+  interval: 30s
+  labels: {}
+
+# The complete AFC configuration (cfg/afc_config.yaml).  Secrets never go here;
+# they are injected as environment variables (AFC_* overrides every key).
+config:
+  afc:
+    instance_id: afc-01
+    site_id: site-main
+    data_dir: /data
+    log_level: INFO
+    default_language: de
+    default_theme: dark
+  server:
+    web:
+      host: 0.0.0.0
+      port: 8080
+      tls:
+        enabled: false
+        certfile: cfg/certs/control_web/server.crt
+        keyfile: cfg/certs/control_web/server.key
+        cafile: cfg/certs/control_web/ca.crt
+    wss:
+      enabled: true
+      host: 0.0.0.0
+      port: 8081
+      path: /ws/afc/v1
+      public_url: ""
+      tls:
+        enabled: false
+        certfile: cfg/certs/wss/server.crt
+        keyfile: cfg/certs/wss/server.key
+        cafile: cfg/certs/wss/ca.crt
+    origin_allowlist: []
+    max_clients: 256
+    delta_flush_ms: 50
+  upstream:
+    mode: simulator               # simulator | proxy
+    proxy:
+      wss_url: wss://proxy-gateway:8443
+      https_url: https://proxy-gateway:8444
+      origin: https://proxy-gateway:8444
+      site_id: site-main
+      auth:
+        mode: session
+        username: admin
+        password_env: AFC_PROXY_PASSWORD
+        bearer_env: AFC_PROXY_BEARER
+      tls:
+        cafile: cfg/certs/upstream/ca.crt
+        verify: true
+      scopes: [node:fn-01, node:fn-02]
+    simulator:
+      tick_ms: 500
+      fault_injection: true
+  register:
+    history_points: 7200
+    persistence:
+      enabled: true
+      path: /data/afc_state_snapshot.json
+      autosave_s: 60
+      restore_on_start: true
+  plants:
+    directory: cfg/plants
+    default: demo_reactor
+  config_sources:
+    shards:
+      - cfg/shards/device_state_data_v9_node_fn-01.json
+      - cfg/shards/device_state_data_v9_node_fn-02.json
+      - cfg/shards/device_state_data_v8_cross_fn-01.json

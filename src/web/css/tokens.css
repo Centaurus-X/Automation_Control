@@ -1,0 +1,83 @@
+/* tokens.css - design tokens shared by every theme (light values are the base) */
+:root {
+  --font-sans: "Inter", "Segoe UI", "Public Sans", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --fs-xs: 0.72rem;
+  --fs-sm: 0.82rem;
+  --fs-md: 0.93rem;
+  --fs-lg: 1.1rem;
+  --fs-xl: 1.4rem;
+  --fs-xxl: 1.9rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --header-h: 56px;
+  --nav-w: 232px;
+  --nav-w-collapsed: 64px;
+  --status-h: 30px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08), 0 1px 6px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.18);
+  --transition: 160ms ease;
+  --focus-ring: 0 0 0 3px var(--accent-soft), 0 0 0 5px var(--accent);
+
+  /* semantic status colours (theme independent hues, theme dependent soft variants) */
+  --ok: #16a34a;
+  --warn: #d97706;
+  --alarm: #dc2626;
+  --info: #2563eb;
+  --idle: #64748b;
+  --critical: #b91c1c;
+
+  /* light theme base palette */
+  --bg: #f4f6fa;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #e9edf3;
+  --bg-hover: #eef2f7;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: #d9e0ea;
+  --border-strong: #b8c3d3;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-faint: #94a3b8;
+  --accent: #0d6efd;
+  --accent-strong: #0b5ed7;
+  --accent-soft: rgba(13, 110, 253, 0.16);
+  --accent-contrast: #ffffff;
+  --ok-soft: rgba(22, 163, 74, 0.14);
+  --warn-soft: rgba(217, 119, 6, 0.16);
+  --alarm-soft: rgba(220, 38, 38, 0.14);
+  --info-soft: rgba(37, 99, 235, 0.14);
+  --idle-soft: rgba(100, 116, 139, 0.14);
+  --chart-grid: rgba(15, 23, 42, 0.08);
+  --chart-axis: #64748b;
+  --series-1: #2563eb;
+  --series-2: #dc2626;
+  --series-3: #16a34a;
+  --series-4: #d97706;
+  --series-5: #7c3aed;
+  --series-6: #0891b2;
+  --series-7: #db2777;
+  --series-8: #65a30d;
+
+  /* Plant Factory symbol variables (consumed by exported SVG styles) */
+  --pid-surface: #ffffff;
+  --pid-outline: #334155;
+  --pid-detail: #64748b;
+  --pid-primary: #2563eb;
+  --pid-flow: #0891b2;
+  --pid-state: #10b981;
+  --pid-state-soft: #d1fae5;
+  --pid-warning: #f59e0b;
+  --pid-muted-fill: #e2e8f0;
+  --pid-text: #0f172a;
+  --hmi-tint: var(--accent);
+}

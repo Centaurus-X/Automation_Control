@@ -1,0 +1,84 @@
+{{- if .Values.ha.enabled }}
+# HA PREVIEW - not production ready: standby replicas replicate the active snapshot
+# (cluster.sync) and fence writes; fail-over is a manual role switch.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "afc.fullname" . }}-standby
+  labels:
+    {{- include "afc.labels" . | nindent 4 }}
+    afc.role: standby
+spec:
+  replicas: {{ .Values.ha.standbyReplicas }}
+  selector:
+    matchLabels:
+      {{- include "afc.selectorLabels" . | nindent 6 }}
+      afc.role: standby
+  template:
+    metadata:
+      labels:
+        {{- include "afc.selectorLabels" . | nindent 8 }}
+        afc.role: standby
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: afc
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["--config", "cfg/afc_config.yaml"]
+          env:
+            {{- include "afc.env" . | nindent 12 }}
+            - name: AFC_CLUSTER__ENABLED
+              value: "true"
+            - name: AFC_CLUSTER__MODE
+              value: active-standby
+            - name: AFC_CLUSTER__ROLE
+              value: standby
+            - name: AFC_CLUSTER__SYNC__ENABLED
+              value: "true"
+            - name: AFC_CLUSTER__SYNC__INTERVAL_S
+              value: {{ .Values.ha.syncIntervalSeconds | quote }}
+            - name: AFC_CLUSTER__SYNC__VERIFY_TLS
+              value: "false"
+            - name: AFC_CLUSTER__PEERS
+              value: {{ printf "[{\"instance_id\":\"active\",\"role\":\"active\",\"url\":\"%s://%s:%d\"}]" (ternary "https" "http" .Values.tls.controlWeb.enabled) (include "afc.fullname" .) (int .Values.service.webPort) | quote }}
+            - name: AFC_REGISTER__PERSISTENCE__ENABLED
+              value: "false"
+          ports:
+            - name: web
+              containerPort: {{ .Values.config.server.web.port }}
+            - name: wss
+              containerPort: {{ .Values.config.server.wss.port }}
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health/live
+              port: web
+              scheme: {{ ternary "HTTPS" "HTTP" .Values.tls.controlWeb.enabled }}
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health/ready
+              port: web
+              scheme: {{ ternary "HTTPS" "HTTP" .Values.tls.controlWeb.enabled }}
+            periodSeconds: 10
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            {{- include "afc.volumeMounts" . | nindent 12 }}
+            - name: data
+              mountPath: /data
+      volumes:
+        {{- include "afc.volumes" . | nindent 8 }}
+        - name: data
+          emptyDir: {}
+{{- end }}

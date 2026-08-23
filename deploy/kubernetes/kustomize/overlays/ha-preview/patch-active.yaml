@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: afc
+spec:
+  template:
+    spec:
+      containers:
+        - name: afc
+          env:
+            - {name: AFC_CLUSTER__ENABLED, value: "true"}
+            - {name: AFC_CLUSTER__MODE, value: active-standby}
+            - {name: AFC_CLUSTER__ROLE, value: active}

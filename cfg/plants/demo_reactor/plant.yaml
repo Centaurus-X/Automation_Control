@@ -1,0 +1,9 @@
+plant_id: demo_reactor
+name: Demo Reactor (fn-01)
+description: Ketonic decarboxylation reactor - generated PF-PID-V1 export bound to the fn-01 shard
+svg: demo_reactor.svg
+bundle: demo_reactor.json
+signals: signals.json
+node_ids: [fn-01]
+order: 10
+enabled: true

@@ -1,0 +1,9 @@
+apiVersion: v2
+name: afc
+description: Automation Frontend Control (AFC) - HMI/SCADA Virtual Web Controller (aiohttp + WS/WSS)
+type: application
+version: 0.0.1
+appVersion: "0.0.1"
+keywords: [hmi, scada, websocket, automation]
+maintainers:
+  - name: Automation Frontend Control

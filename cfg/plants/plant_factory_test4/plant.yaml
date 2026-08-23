@@ -1,0 +1,8 @@
+plant_id: plant_factory_test4
+name: Plant Factory Projekt test4
+description: Unveraendertes Editor-Projekt (Canvas-Save, Styles und Alarme aus dem Threshold-Wizard)
+svg: test4.svg
+project: test4.project.json
+node_ids: [fn-01]
+order: 20
+enabled: true

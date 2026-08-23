@@ -1,0 +1,22 @@
+/* charts.css - canvas charts, legends, trend view */
+.chart {
+  position: relative; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: var(--space-2); min-height: 200px; display: flex; flex-direction: column;
+}
+.chart .chart-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; font-size: var(--fs-sm); font-weight: 600; }
+.chart canvas { width: 100%; flex: 1; display: block; min-height: 150px; }
+.chart .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: var(--fs-xs); color: var(--text-muted); margin-top: 4px; }
+.chart .legend .item { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; border: 0; background: transparent; color: inherit; padding: 0; }
+.chart .legend .item[aria-pressed="false"] { opacity: 0.4; text-decoration: line-through; }
+.chart .legend .swatch { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+.chart .tooltip {
+  position: absolute; pointer-events: none; background: var(--bg-elevated); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm); padding: 4px 8px; font-size: var(--fs-xs); font-family: var(--font-mono);
+  box-shadow: var(--shadow-md); white-space: nowrap; z-index: 3; display: none;
+}
+.chart.tall canvas { min-height: 280px; }
+.trend-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-bottom: var(--space-3); }
+.series-picker { display: flex; flex-wrap: wrap; gap: 6px; max-height: 160px; overflow: auto; padding: 4px 0; }
+.series-chip { border: 1px solid var(--border-strong); border-radius: var(--radius-pill); padding: 3px 10px; font-size: var(--fs-xs); background: var(--surface); color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; }
+.series-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.series-chip .swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }

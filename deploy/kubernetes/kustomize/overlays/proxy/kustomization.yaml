@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: afc
+resources:
+  - ../../base
+# kubectl -n afc create secret generic afc-secrets --from-literal=AFC_PROXY_PASSWORD=... [--from-literal=AFC_ACCESS_TOKEN=...]
+# kubectl -n afc create secret generic afc-upstream-ca --from-file=ca.crt=proxy-ca.crt
+patches:
+  - path: patch-proxy.yaml
+    target:
+      kind: Deployment
+      name: afc

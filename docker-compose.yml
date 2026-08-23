@@ -1,0 +1,41 @@
+# docker compose up --build
+# AFC with the built-in simulator (demo) - switch to proxy mode via environment variables.
+services:
+  afc:
+    build: .
+    image: afc:0.0.1
+    container_name: afc
+    ports:
+      - "8080:8080"   # Control-Web (UI, REST)
+      - "8081:8081"   # WS/WSS listener
+    environment:
+      AFC_UPSTREAM__MODE: simulator
+      AFC_AFC__INSTANCE_ID: afc-01
+      AFC_REGISTER__PERSISTENCE__PATH: /data/afc_state_snapshot.json
+      # proxy mode:
+      # AFC_UPSTREAM__MODE: proxy
+      # AFC_UPSTREAM__PROXY__WSS_URL: wss://proxy-gateway:8443
+      # AFC_UPSTREAM__PROXY__HTTPS_URL: https://proxy-gateway:8444
+      # AFC_PROXY_PASSWORD: change-me
+      # TLS (mount the stores below and enable):
+      # AFC_SERVER__WEB__TLS__ENABLED: "true"
+      # AFC_SERVER__WSS__TLS__ENABLED: "true"
+    volumes:
+      - afc-data:/data
+      - ./cfg/certs:/app/cfg/certs:ro
+      - ./cfg/plants:/app/cfg/plants:ro
+    restart: unless-stopped
+
+  # Optional: fake Proxy Gateway for proxy-mode demos (docker compose --profile fake-proxy up)
+  fake-proxy:
+    image: afc:0.0.1
+    container_name: afc-fake-proxy
+    profiles: ["fake-proxy"]
+    entrypoint: ["python", "tools/fake_proxy.py", "--host", "0.0.0.0", "--port", "8444"]
+    environment:
+      FAKE_PROXY_PASSWORD: admin-secret
+    ports:
+      - "8444:8444"
+
+volumes:
+  afc-data:

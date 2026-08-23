@@ -1,0 +1,24 @@
+{{- if .Values.serviceMonitor.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "afc.fullname" . }}
+  labels:
+    {{- include "afc.labels" . | nindent 4 }}
+    {{- with .Values.serviceMonitor.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "afc.selectorLabels" . | nindent 6 }}
+  endpoints:
+    - port: web
+      path: /metrics
+      interval: {{ .Values.serviceMonitor.interval }}
+      scheme: {{ ternary "https" "http" .Values.tls.controlWeb.enabled }}
+      {{- if .Values.tls.controlWeb.enabled }}
+      tlsConfig:
+        insecureSkipVerify: true
+      {{- end }}
+{{- end }}

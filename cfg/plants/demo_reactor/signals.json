@@ -1,0 +1,16 @@
+{
+  "_hinweis": "Signal template exported by Plant Factory; keys are <kind>:<id>:<field>",
+  "signals": {
+    "sensor:1:value": 0,
+    "actuator:2:value": 0,
+    "actuator:1:value": 0,
+    "actuator:3:value": 0,
+    "sensor:2:value": 0,
+    "sensor:5:value": 0,
+    "actuator:4:value": 0,
+    "sensor:6:value": 0,
+    "actuator:5:value": 0,
+    "sensor:4:value": 0,
+    "sensor:3:value": 0
+  }
+}
